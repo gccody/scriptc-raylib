@@ -1,7 +1,6 @@
 #!/usr/bin/env node
 
 import { spawnSync } from "node:child_process";
-import { createRequire } from "node:module";
 import {
   copyFileSync,
   existsSync,
@@ -14,10 +13,10 @@ import {
 import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { preparePackageEntry } from "./package-entry.mjs";
+import { resolveScriptc } from "./scriptc-command.mjs";
 
 const packageDir = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const callerDir = process.cwd();
-const require = createRequire(import.meta.url);
 
 function fail(message) {
   console.error(`scriptc-raylib: ${message}`);
@@ -150,20 +149,15 @@ if (command === "coverage") {
   const entryArgument = args.find((argument) => !argument.startsWith("-"));
   const entry = resolve(callerDir, entryArgument ?? "src/main.ts");
   if (!existsSync(entry)) fail(`entry file was not found: ${entry}`);
-  let scriptcBootstrap;
-  try {
-    scriptcBootstrap = require.resolve("scriptc/dist/bootstrap.js");
-  } catch {
-    fail("scriptc was not found. Reinstall scriptc-raylib.");
-  }
+  const scriptc = resolveScriptc();
+  if (scriptc.error) fail(scriptc.error);
   const compileEntry = preparePackageEntry({
     callerDir,
     entry,
     packageDir,
     stagingDir: join(callerDir, "build", ".scriptc-raylib-coverage"),
   });
-  run(process.execPath, [
-    scriptcBootstrap,
+  run(scriptc.executable, [
     "coverage",
     compileEntry,
     "--ffi",

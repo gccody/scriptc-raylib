@@ -9,7 +9,7 @@ generated strongly typed wrappers
   ↓ scriptc native C FFI
 ABI-safe generated C shim
   ↓
-raylib 6.0
+raylib 6.2
   ↓
 Windows / macOS / Linux
 ```
@@ -114,11 +114,11 @@ To publish this folder as a GitHub template, push it to an empty repository and 
 
 ## Binding scope
 
-The binding is generated from the official `@raylib/api` 6.0.1 metadata for raylib 6.0. It exports all 21 enum families, every enum member, raylib's color constants, strongly typed value interfaces, validated native resource handles, and one public TypeScript module.
+The binding is generated from the official `@raylib/api` 6.2.0 metadata for raylib 6.2. It exports all 21 enum families, every enum member, raylib's color constants, strongly typed value interfaces, validated native resource handles, and one public TypeScript module.
 
 Current generated coverage is recorded in `binding-report.json`:
 
-- 571 official functions are directly callable through safe wrappers;
+- 590 official functions are directly callable through safe wrappers;
 - nine matching C deallocators are deliberately automatic because their allocations are copied into TypeScript-owned arrays/strings during the same call;
 - 20 functions are explicitly unavailable because their semantics cannot currently cross scriptc safely;
 - `traceLogText()` is provided as a non-variadic replacement for `TraceLog()`.
@@ -220,14 +220,21 @@ choco install nodejs-lts zig -y
 
 scriptc targets `x86_64-windows-gnu`. The build uses Zig's compiler/archiver, links the official MinGW raylib import library, and places `raylib.dll` beside the `.exe`. Visual Studio and MSYS2 are not required.
 
-Cross-compilation from macOS/Linux to Windows or Linux uses Zig. macOS output requires Apple's SDK and therefore builds on macOS.
+Cross-compilation from macOS/Linux to Windows or Linux uses Zig. scriptc only bundles the runtime pack for the host it runs on, so a cross target also needs that target's pack at the same version as scriptc; the build stops with the exact command when it is missing, for example:
+
+```bash
+npm install --save-dev @scriptc/runtime-win32-x64-msvc@0.4.16   # windows-x64
+npm install --save-dev @scriptc/runtime-linux-arm64-gnu@0.4.16  # linux-arm64
+```
+
+Extracting the Windows raylib archive on a Linux host requires `unzip`. macOS output requires Apple's SDK and therefore builds on macOS.
 
 ## Reproducible native build
 
 `scripts/build-native.mjs`:
 
 1. generates the complete binding from pinned metadata when building the template itself;
-2. downloads the selected official raylib 6.0 release archive;
+2. downloads the selected official raylib 6.2 release archive;
 3. verifies the archive against a checked-in SHA-256 value;
 4. strictly type-checks the project;
 5. compiles the handwritten helper and generated C shim with warnings as errors;
@@ -242,7 +249,7 @@ Missing compilers, Zig, scriptc dependencies, unexpected archive contents, check
 
 `npm test` performs:
 
-- a complete classification check against all 600 official raylib functions;
+- a complete classification check against all 619 official raylib functions;
 - uniqueness and existence checks for every generated FFI name and C symbol;
 - enum/color export checks;
 - public-surface checks forbidding `any` and pointer-shaped TypeScript types;
@@ -285,7 +292,7 @@ For a function with pointer ownership or callback semantics:
 2. add an ABI-safe C adapter that copies arrays, owns resources, or flattens values;
 3. add its raw manifest/declaration and strongly typed public wrapper through `addCustomBinding()`;
 4. add a native smoke assertion when the API does not require special hardware;
-5. regenerate and ensure `binding-report.json` still classifies all 600 functions.
+5. regenerate and ensure `binding-report.json` still classifies all 619 functions.
 
 Never expose a `void *`, retain borrowed scriptc string/byte memory, pass a raylib struct by value through FFI, or represent an owned native resource as an unchecked pointer-sized number.
 
@@ -323,4 +330,4 @@ Never expose a `void *`, retain borrowed scriptc string/byte memory, pass a rayl
 
 Generated outputs are checked in so GitHub users can inspect and search the API immediately; every build regenerates them to prevent drift. `build/`, `.vendor/`, and `node_modules/` are ignored.
 
-Authoritative references: [scriptc Native FFI](https://scriptc.dev/ffi), [scriptc platform support](https://scriptc.dev/platforms), [raylib 6.0 header](https://github.com/raysan5/raylib/blob/6.0/src/raylib.h), and [raylib 6.0 release](https://github.com/raysan5/raylib/releases/tag/6.0).
+Authoritative references: [scriptc Native FFI](https://scriptc.dev/docs/ffi), [scriptc platform support](https://scriptc.dev/docs/platforms), [raylib 6.2 header](https://github.com/raysan5/raylib/blob/6.2/src/raylib.h), and [raylib 6.2 release](https://github.com/raysan5/raylib/releases/tag/6.2).

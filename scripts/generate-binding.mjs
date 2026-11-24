@@ -143,7 +143,7 @@ function tsFieldType(type) {
 }
 
 const typeLines = [
-  "// Generated from @raylib/api 6.0.1. Do not edit by hand.",
+  "// Generated from @raylib/api 6.2.0. Do not edit by hand.",
   "export type ByteData = Uint8Array;",
 ];
 for (const definition of api.structs) {
@@ -159,7 +159,7 @@ for (const name of [...new Set([...resourceNames].map(cResource))]) {
 }
 typeLines.push("export type Texture2D = Texture;", "export type TextureCubemap = Texture;", "export type RenderTexture2D = RenderTexture;", "export type Camera = Camera3D;");
 
-const constantLines = ["// Generated raylib 6.0 constants.", "import type { Color } from \"./types\";"];
+const constantLines = ["// Generated raylib 6.2 constants.", "import type { Color } from \"./types\";"];
 for (const enumeration of api.enums) {
   constantLines.push(`export type ${enumeration.name} = number;`);
   for (const value of enumeration.values) constantLines.push(`export const ${value.name}: ${enumeration.name} = ${value.value};`);
@@ -180,14 +180,14 @@ for (const define of api.defines) {
 
 const nativeLines = ["// Generated direct FFI declarations. Do not call these from application code."];
 const wrapperLines = [
-  "// Generated from the official raylib 6.0 API metadata.",
+  "// Generated from the official raylib 6.2 API metadata.",
   "__NATIVE_IMPORT__",
   "export * from \"./types\";",
   "export * from \"./constants\";",
   "import type * as T from \"./types\";",
 ];
 const cLines = [
-  "// Generated from @raylib/api 6.0.1. Do not edit by hand.",
+  "// Generated from @raylib/api 6.2.0. Do not edit by hand.",
   "#include \"raylib_generated.h\"",
   "#include <raylib.h>",
   "#include <stdint.h>",
@@ -648,8 +648,8 @@ writeFileSync(join(generatedNative, "raylib_generated.c"), `${cLines.join("\n")}
 writeFileSync(join(root, "ffi.json"), `${JSON.stringify(manifest, null, 2)}\n`);
 const callableOfficialFunctions = included.filter((name) => name !== "traceLogText (safe TraceLog adapter)").length;
 writeFileSync(join(root, "binding-report.json"), `${JSON.stringify({
-  raylibVersion: "6.0",
-  metadataVersion: "6.0.1",
+  raylibVersion: "6.2",
+  metadataVersion: "6.2.0",
   totalOfficialFunctions: api.functions.length,
   callableOfficialFunctions,
   automaticCleanupFunctions: absorbedOfficialNames.size,

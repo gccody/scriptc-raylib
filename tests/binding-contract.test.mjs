@@ -9,15 +9,15 @@ const generatedC = readFileSync(new URL("../native/generated/raylib_generated.c"
 const handwrittenC = readFileSync(new URL("../native/raylib_shim.c", import.meta.url), "utf8");
 const generatedTs = readFileSync(new URL("../src/generated/raylib.ts", import.meta.url), "utf8");
 
-test("the official raylib 6.0 inventory is completely classified", () => {
-  assert.equal(api.functions.length, 600);
+test("the official raylib 6.2 inventory is completely classified", () => {
+  assert.equal(api.functions.length, 619);
   const classified = new Set([
     ...report.included.map((name) => name.replace(/ \(.+\)$/, "")),
     ...report.automaticCleanup,
     ...report.excluded.map(({ name }) => name),
   ]);
   for (const fn of api.functions) assert.ok(classified.has(fn.name), `${fn.name} is unclassified`);
-  assert.equal(report.callableOfficialFunctions + report.automaticCleanupFunctions + report.unsupportedOfficialFunctions, 600);
+  assert.equal(report.callableOfficialFunctions + report.automaticCleanupFunctions + report.unsupportedOfficialFunctions, 619);
 });
 
 test("every FFI binding has one native symbol and one TypeScript declaration", () => {

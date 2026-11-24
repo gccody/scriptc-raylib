@@ -1,4 +1,4 @@
-// Generated from @raylib/api 6.0.1. Do not edit by hand.
+// Generated from @raylib/api 6.2.0. Do not edit by hand.
 #include "raylib_generated.h"
 #include <raylib.h>
 #include <stdint.h>
@@ -789,7 +789,7 @@ void scrl_api_SetTraceLogLevel(int32_t logLevel) {
 uint8_t scrl_api_SaveFileData(const uint8_t *fileName, size_t fileName_length, uint8_t fileName_present, const uint8_t *data, size_t data_length, int32_t dataSize) {
   char *c_fileName = scrl_string_copy(fileName, fileName_length, fileName_present);
   if (dataSize < 0 || (size_t)dataSize > data_length) scrl_fail("byte count exceeds Uint8Array length");
-  uint8_t scrl_result = (uint8_t)(SaveFileData(c_fileName, (void *)data, dataSize));
+  uint8_t scrl_result = (uint8_t)(SaveFileData(c_fileName, (const void *)data, dataSize));
   free(c_fileName);
   return scrl_result;
 }
@@ -884,6 +884,12 @@ uint8_t scrl_api_IsFileExtension(const uint8_t *fileName, size_t fileName_length
   free(c_fileName);
   return scrl_result;
 }
+uint8_t scrl_api_IsFileHidden(const uint8_t *filePath, size_t filePath_length, uint8_t filePath_present) {
+  char *c_filePath = scrl_string_copy(filePath, filePath_length, filePath_present);
+  uint8_t scrl_result = (uint8_t)(IsFileHidden(c_filePath));
+  free(c_filePath);
+  return scrl_result;
+}
 int32_t scrl_api_GetFileLength(const uint8_t *fileName, size_t fileName_length, uint8_t fileName_present) {
   char *c_fileName = scrl_string_copy(fileName, fileName_length, fileName_present);
   int32_t scrl_result = (int32_t)(GetFileLength(c_fileName));
@@ -954,15 +960,27 @@ int32_t scrl_api_MakeDirectory(const uint8_t *dirPath, size_t dirPath_length, ui
   free(c_dirPath);
   return scrl_result;
 }
-uint8_t scrl_api_ChangeDirectory(const uint8_t *dirPath, size_t dirPath_length, uint8_t dirPath_present) {
+int32_t scrl_api_ChangeDirectory(const uint8_t *dirPath, size_t dirPath_length, uint8_t dirPath_present) {
   char *c_dirPath = scrl_string_copy(dirPath, dirPath_length, dirPath_present);
-  uint8_t scrl_result = (uint8_t)(ChangeDirectory(c_dirPath));
+  int32_t scrl_result = (int32_t)(ChangeDirectory(c_dirPath));
   free(c_dirPath);
   return scrl_result;
 }
 uint8_t scrl_api_IsPathFile(const uint8_t *path, size_t path_length, uint8_t path_present) {
   char *c_path = scrl_string_copy(path, path_length, path_present);
   uint8_t scrl_result = (uint8_t)(IsPathFile(c_path));
+  free(c_path);
+  return scrl_result;
+}
+uint8_t scrl_api_IsPathDirectory(const uint8_t *path, size_t path_length, uint8_t path_present) {
+  char *c_path = scrl_string_copy(path, path_length, path_present);
+  uint8_t scrl_result = (uint8_t)(IsPathDirectory(c_path));
+  free(c_path);
+  return scrl_result;
+}
+uint8_t scrl_api_IsPathAbsolute(const uint8_t *path, size_t path_length, uint8_t path_present) {
+  char *c_path = scrl_string_copy(path, path_length, path_present);
+  uint8_t scrl_result = (uint8_t)(IsPathAbsolute(c_path));
   free(c_path);
   return scrl_result;
 }
@@ -1031,7 +1049,7 @@ uint32_t scrl_api_GetDirectoryFileCountEx(const uint8_t *basePath, size_t basePa
 }
 uint32_t scrl_api_ComputeCRC32(const uint8_t *data, size_t data_length, int32_t dataSize) {
   if (dataSize < 0 || (size_t)dataSize > data_length) scrl_fail("byte count exceeds Uint8Array length");
-  uint32_t scrl_result = (uint32_t)(ComputeCRC32((unsigned char *)data, dataSize));
+  uint32_t scrl_result = (uint32_t)(ComputeCRC32((const unsigned char *)data, dataSize));
   return scrl_result;
 }
 uint32_t scrl_api_LoadAutomationEventList(const uint8_t *fileName, size_t fileName_length, uint8_t fileName_present) {
@@ -1266,14 +1284,14 @@ double scrl_api_GetGesturePinchAngle(void) {
   double scrl_result = (double)(GetGesturePinchAngle());
   return scrl_result;
 }
-void scrl_api_SetShapesTexture(uint32_t texture, double source_0, double source_1, double source_2, double source_3) {
+void scrl_api_SetShapesTexture(uint32_t texture, double rec_0, double rec_1, double rec_2, double rec_3) {
   Texture c_texture = scrl_resource_get(texture, SCRL_RESOURCE_TEXTURE)->value.texture;
-  Rectangle c_source = (Rectangle){0};
-  c_source.x = (float)source_0;
-  c_source.y = (float)source_1;
-  c_source.width = (float)source_2;
-  c_source.height = (float)source_3;
-  SetShapesTexture(c_texture, c_source);
+  Rectangle c_rec = (Rectangle){0};
+  c_rec.x = (float)rec_0;
+  c_rec.y = (float)rec_1;
+  c_rec.width = (float)rec_2;
+  c_rec.height = (float)rec_3;
+  SetShapesTexture(c_texture, c_rec);
 }
 uint32_t scrl_api_GetShapesTexture(void) {
   Texture result = GetShapesTexture();
@@ -1385,141 +1403,115 @@ void scrl_api_DrawLineDashed(double startPos_0, double startPos_1, double endPos
   c_color.a = (unsigned char)color_3;
   DrawLineDashed(c_startPos, c_endPos, dashSize, spaceSize, c_color);
 }
-void scrl_api_DrawCircle(int32_t centerX, int32_t centerY, double radius, uint8_t color_0, uint8_t color_1, uint8_t color_2, uint8_t color_3) {
+void scrl_api_DrawTriangle(double v1_0, double v1_1, double v2_0, double v2_1, double v3_0, double v3_1, uint8_t color_0, uint8_t color_1, uint8_t color_2, uint8_t color_3) {
+  Vector2 c_v1 = (Vector2){0};
+  c_v1.x = (float)v1_0;
+  c_v1.y = (float)v1_1;
+  Vector2 c_v2 = (Vector2){0};
+  c_v2.x = (float)v2_0;
+  c_v2.y = (float)v2_1;
+  Vector2 c_v3 = (Vector2){0};
+  c_v3.x = (float)v3_0;
+  c_v3.y = (float)v3_1;
   Color c_color = (Color){0};
   c_color.r = (unsigned char)color_0;
   c_color.g = (unsigned char)color_1;
   c_color.b = (unsigned char)color_2;
   c_color.a = (unsigned char)color_3;
-  DrawCircle(centerX, centerY, (float)radius, c_color);
+  DrawTriangle(c_v1, c_v2, c_v3, c_color);
 }
-void scrl_api_DrawCircleV(double center_0, double center_1, double radius, uint8_t color_0, uint8_t color_1, uint8_t color_2, uint8_t color_3) {
-  Vector2 c_center = (Vector2){0};
-  c_center.x = (float)center_0;
-  c_center.y = (float)center_1;
+void scrl_api_DrawTriangleGradient(double v1_0, double v1_1, double v2_0, double v2_1, double v3_0, double v3_1, uint8_t c1_0, uint8_t c1_1, uint8_t c1_2, uint8_t c1_3, uint8_t c2_0, uint8_t c2_1, uint8_t c2_2, uint8_t c2_3, uint8_t c3_0, uint8_t c3_1, uint8_t c3_2, uint8_t c3_3) {
+  Vector2 c_v1 = (Vector2){0};
+  c_v1.x = (float)v1_0;
+  c_v1.y = (float)v1_1;
+  Vector2 c_v2 = (Vector2){0};
+  c_v2.x = (float)v2_0;
+  c_v2.y = (float)v2_1;
+  Vector2 c_v3 = (Vector2){0};
+  c_v3.x = (float)v3_0;
+  c_v3.y = (float)v3_1;
+  Color c_c1 = (Color){0};
+  c_c1.r = (unsigned char)c1_0;
+  c_c1.g = (unsigned char)c1_1;
+  c_c1.b = (unsigned char)c1_2;
+  c_c1.a = (unsigned char)c1_3;
+  Color c_c2 = (Color){0};
+  c_c2.r = (unsigned char)c2_0;
+  c_c2.g = (unsigned char)c2_1;
+  c_c2.b = (unsigned char)c2_2;
+  c_c2.a = (unsigned char)c2_3;
+  Color c_c3 = (Color){0};
+  c_c3.r = (unsigned char)c3_0;
+  c_c3.g = (unsigned char)c3_1;
+  c_c3.b = (unsigned char)c3_2;
+  c_c3.a = (unsigned char)c3_3;
+  DrawTriangleGradient(c_v1, c_v2, c_v3, c_c1, c_c2, c_c3);
+}
+void scrl_api_DrawTriangleLines(double v1_0, double v1_1, double v2_0, double v2_1, double v3_0, double v3_1, uint8_t color_0, uint8_t color_1, uint8_t color_2, uint8_t color_3) {
+  Vector2 c_v1 = (Vector2){0};
+  c_v1.x = (float)v1_0;
+  c_v1.y = (float)v1_1;
+  Vector2 c_v2 = (Vector2){0};
+  c_v2.x = (float)v2_0;
+  c_v2.y = (float)v2_1;
+  Vector2 c_v3 = (Vector2){0};
+  c_v3.x = (float)v3_0;
+  c_v3.y = (float)v3_1;
   Color c_color = (Color){0};
   c_color.r = (unsigned char)color_0;
   c_color.g = (unsigned char)color_1;
   c_color.b = (unsigned char)color_2;
   c_color.a = (unsigned char)color_3;
-  DrawCircleV(c_center, (float)radius, c_color);
+  DrawTriangleLines(c_v1, c_v2, c_v3, c_color);
 }
-void scrl_api_DrawCircleGradient(double center_0, double center_1, double radius, uint8_t inner_0, uint8_t inner_1, uint8_t inner_2, uint8_t inner_3, uint8_t outer_0, uint8_t outer_1, uint8_t outer_2, uint8_t outer_3) {
-  Vector2 c_center = (Vector2){0};
-  c_center.x = (float)center_0;
-  c_center.y = (float)center_1;
-  Color c_inner = (Color){0};
-  c_inner.r = (unsigned char)inner_0;
-  c_inner.g = (unsigned char)inner_1;
-  c_inner.b = (unsigned char)inner_2;
-  c_inner.a = (unsigned char)inner_3;
-  Color c_outer = (Color){0};
-  c_outer.r = (unsigned char)outer_0;
-  c_outer.g = (unsigned char)outer_1;
-  c_outer.b = (unsigned char)outer_2;
-  c_outer.a = (unsigned char)outer_3;
-  DrawCircleGradient(c_center, (float)radius, c_inner, c_outer);
-}
-void scrl_api_DrawCircleSector(double center_0, double center_1, double radius, double startAngle, double endAngle, int32_t segments, uint8_t color_0, uint8_t color_1, uint8_t color_2, uint8_t color_3) {
-  Vector2 c_center = (Vector2){0};
-  c_center.x = (float)center_0;
-  c_center.y = (float)center_1;
+void scrl_api_DrawTriangleLinesEx(double v1_0, double v1_1, double v2_0, double v2_1, double v3_0, double v3_1, double thick, uint8_t color_0, uint8_t color_1, uint8_t color_2, uint8_t color_3) {
+  Vector2 c_v1 = (Vector2){0};
+  c_v1.x = (float)v1_0;
+  c_v1.y = (float)v1_1;
+  Vector2 c_v2 = (Vector2){0};
+  c_v2.x = (float)v2_0;
+  c_v2.y = (float)v2_1;
+  Vector2 c_v3 = (Vector2){0};
+  c_v3.x = (float)v3_0;
+  c_v3.y = (float)v3_1;
   Color c_color = (Color){0};
   c_color.r = (unsigned char)color_0;
   c_color.g = (unsigned char)color_1;
   c_color.b = (unsigned char)color_2;
   c_color.a = (unsigned char)color_3;
-  DrawCircleSector(c_center, (float)radius, (float)startAngle, (float)endAngle, segments, c_color);
+  DrawTriangleLinesEx(c_v1, c_v2, c_v3, (float)thick, c_color);
 }
-void scrl_api_DrawCircleSectorLines(double center_0, double center_1, double radius, double startAngle, double endAngle, int32_t segments, uint8_t color_0, uint8_t color_1, uint8_t color_2, uint8_t color_3) {
-  Vector2 c_center = (Vector2){0};
-  c_center.x = (float)center_0;
-  c_center.y = (float)center_1;
+void scrl_api_DrawTriangleFan(double (*points_read)(int32_t, int32_t, void *), void *points_read_context, int32_t pointCount, uint8_t color_0, uint8_t color_1, uint8_t color_2, uint8_t color_3) {
+  if ((pointCount) < 0) scrl_fail("negative array length");
+  Vector2 *c_points = (Vector2 *)calloc((size_t)(pointCount), sizeof(Vector2));
+  if ((pointCount) > 0 && !c_points) scrl_fail("out of memory");
+  for (int32_t i = 0; i < (pointCount); i++) {
+    c_points[i].x = (float)points_read(i, 0, points_read_context);
+    c_points[i].y = (float)points_read(i, 1, points_read_context);
+  }
   Color c_color = (Color){0};
   c_color.r = (unsigned char)color_0;
   c_color.g = (unsigned char)color_1;
   c_color.b = (unsigned char)color_2;
   c_color.a = (unsigned char)color_3;
-  DrawCircleSectorLines(c_center, (float)radius, (float)startAngle, (float)endAngle, segments, c_color);
+  DrawTriangleFan(c_points, pointCount, c_color);
+  free(c_points);
 }
-void scrl_api_DrawCircleLines(int32_t centerX, int32_t centerY, double radius, uint8_t color_0, uint8_t color_1, uint8_t color_2, uint8_t color_3) {
+void scrl_api_DrawTriangleStrip(double (*points_read)(int32_t, int32_t, void *), void *points_read_context, int32_t pointCount, uint8_t color_0, uint8_t color_1, uint8_t color_2, uint8_t color_3) {
+  if ((pointCount) < 0) scrl_fail("negative array length");
+  Vector2 *c_points = (Vector2 *)calloc((size_t)(pointCount), sizeof(Vector2));
+  if ((pointCount) > 0 && !c_points) scrl_fail("out of memory");
+  for (int32_t i = 0; i < (pointCount); i++) {
+    c_points[i].x = (float)points_read(i, 0, points_read_context);
+    c_points[i].y = (float)points_read(i, 1, points_read_context);
+  }
   Color c_color = (Color){0};
   c_color.r = (unsigned char)color_0;
   c_color.g = (unsigned char)color_1;
   c_color.b = (unsigned char)color_2;
   c_color.a = (unsigned char)color_3;
-  DrawCircleLines(centerX, centerY, (float)radius, c_color);
-}
-void scrl_api_DrawCircleLinesV(double center_0, double center_1, double radius, uint8_t color_0, uint8_t color_1, uint8_t color_2, uint8_t color_3) {
-  Vector2 c_center = (Vector2){0};
-  c_center.x = (float)center_0;
-  c_center.y = (float)center_1;
-  Color c_color = (Color){0};
-  c_color.r = (unsigned char)color_0;
-  c_color.g = (unsigned char)color_1;
-  c_color.b = (unsigned char)color_2;
-  c_color.a = (unsigned char)color_3;
-  DrawCircleLinesV(c_center, (float)radius, c_color);
-}
-void scrl_api_DrawEllipse(int32_t centerX, int32_t centerY, double radiusH, double radiusV, uint8_t color_0, uint8_t color_1, uint8_t color_2, uint8_t color_3) {
-  Color c_color = (Color){0};
-  c_color.r = (unsigned char)color_0;
-  c_color.g = (unsigned char)color_1;
-  c_color.b = (unsigned char)color_2;
-  c_color.a = (unsigned char)color_3;
-  DrawEllipse(centerX, centerY, (float)radiusH, (float)radiusV, c_color);
-}
-void scrl_api_DrawEllipseV(double center_0, double center_1, double radiusH, double radiusV, uint8_t color_0, uint8_t color_1, uint8_t color_2, uint8_t color_3) {
-  Vector2 c_center = (Vector2){0};
-  c_center.x = (float)center_0;
-  c_center.y = (float)center_1;
-  Color c_color = (Color){0};
-  c_color.r = (unsigned char)color_0;
-  c_color.g = (unsigned char)color_1;
-  c_color.b = (unsigned char)color_2;
-  c_color.a = (unsigned char)color_3;
-  DrawEllipseV(c_center, (float)radiusH, (float)radiusV, c_color);
-}
-void scrl_api_DrawEllipseLines(int32_t centerX, int32_t centerY, double radiusH, double radiusV, uint8_t color_0, uint8_t color_1, uint8_t color_2, uint8_t color_3) {
-  Color c_color = (Color){0};
-  c_color.r = (unsigned char)color_0;
-  c_color.g = (unsigned char)color_1;
-  c_color.b = (unsigned char)color_2;
-  c_color.a = (unsigned char)color_3;
-  DrawEllipseLines(centerX, centerY, (float)radiusH, (float)radiusV, c_color);
-}
-void scrl_api_DrawEllipseLinesV(double center_0, double center_1, double radiusH, double radiusV, uint8_t color_0, uint8_t color_1, uint8_t color_2, uint8_t color_3) {
-  Vector2 c_center = (Vector2){0};
-  c_center.x = (float)center_0;
-  c_center.y = (float)center_1;
-  Color c_color = (Color){0};
-  c_color.r = (unsigned char)color_0;
-  c_color.g = (unsigned char)color_1;
-  c_color.b = (unsigned char)color_2;
-  c_color.a = (unsigned char)color_3;
-  DrawEllipseLinesV(c_center, (float)radiusH, (float)radiusV, c_color);
-}
-void scrl_api_DrawRing(double center_0, double center_1, double innerRadius, double outerRadius, double startAngle, double endAngle, int32_t segments, uint8_t color_0, uint8_t color_1, uint8_t color_2, uint8_t color_3) {
-  Vector2 c_center = (Vector2){0};
-  c_center.x = (float)center_0;
-  c_center.y = (float)center_1;
-  Color c_color = (Color){0};
-  c_color.r = (unsigned char)color_0;
-  c_color.g = (unsigned char)color_1;
-  c_color.b = (unsigned char)color_2;
-  c_color.a = (unsigned char)color_3;
-  DrawRing(c_center, (float)innerRadius, (float)outerRadius, (float)startAngle, (float)endAngle, segments, c_color);
-}
-void scrl_api_DrawRingLines(double center_0, double center_1, double innerRadius, double outerRadius, double startAngle, double endAngle, int32_t segments, uint8_t color_0, uint8_t color_1, uint8_t color_2, uint8_t color_3) {
-  Vector2 c_center = (Vector2){0};
-  c_center.x = (float)center_0;
-  c_center.y = (float)center_1;
-  Color c_color = (Color){0};
-  c_color.r = (unsigned char)color_0;
-  c_color.g = (unsigned char)color_1;
-  c_color.b = (unsigned char)color_2;
-  c_color.a = (unsigned char)color_3;
-  DrawRingLines(c_center, (float)innerRadius, (float)outerRadius, (float)startAngle, (float)endAngle, segments, c_color);
+  DrawTriangleStrip(c_points, pointCount, c_color);
+  free(c_points);
 }
 void scrl_api_DrawRectangle(int32_t posX, int32_t posY, int32_t width, int32_t height, uint8_t color_0, uint8_t color_1, uint8_t color_2, uint8_t color_3) {
   Color c_color = (Color){0};
@@ -1598,33 +1590,33 @@ void scrl_api_DrawRectangleGradientH(int32_t posX, int32_t posY, int32_t width, 
   c_right.a = (unsigned char)right_3;
   DrawRectangleGradientH(posX, posY, width, height, c_left, c_right);
 }
-void scrl_api_DrawRectangleGradientEx(double rec_0, double rec_1, double rec_2, double rec_3, uint8_t topLeft_0, uint8_t topLeft_1, uint8_t topLeft_2, uint8_t topLeft_3, uint8_t bottomLeft_0, uint8_t bottomLeft_1, uint8_t bottomLeft_2, uint8_t bottomLeft_3, uint8_t bottomRight_0, uint8_t bottomRight_1, uint8_t bottomRight_2, uint8_t bottomRight_3, uint8_t topRight_0, uint8_t topRight_1, uint8_t topRight_2, uint8_t topRight_3) {
+void scrl_api_DrawRectangleGradientEx(double rec_0, double rec_1, double rec_2, double rec_3, uint8_t col1_0, uint8_t col1_1, uint8_t col1_2, uint8_t col1_3, uint8_t col2_0, uint8_t col2_1, uint8_t col2_2, uint8_t col2_3, uint8_t col3_0, uint8_t col3_1, uint8_t col3_2, uint8_t col3_3, uint8_t col4_0, uint8_t col4_1, uint8_t col4_2, uint8_t col4_3) {
   Rectangle c_rec = (Rectangle){0};
   c_rec.x = (float)rec_0;
   c_rec.y = (float)rec_1;
   c_rec.width = (float)rec_2;
   c_rec.height = (float)rec_3;
-  Color c_topLeft = (Color){0};
-  c_topLeft.r = (unsigned char)topLeft_0;
-  c_topLeft.g = (unsigned char)topLeft_1;
-  c_topLeft.b = (unsigned char)topLeft_2;
-  c_topLeft.a = (unsigned char)topLeft_3;
-  Color c_bottomLeft = (Color){0};
-  c_bottomLeft.r = (unsigned char)bottomLeft_0;
-  c_bottomLeft.g = (unsigned char)bottomLeft_1;
-  c_bottomLeft.b = (unsigned char)bottomLeft_2;
-  c_bottomLeft.a = (unsigned char)bottomLeft_3;
-  Color c_bottomRight = (Color){0};
-  c_bottomRight.r = (unsigned char)bottomRight_0;
-  c_bottomRight.g = (unsigned char)bottomRight_1;
-  c_bottomRight.b = (unsigned char)bottomRight_2;
-  c_bottomRight.a = (unsigned char)bottomRight_3;
-  Color c_topRight = (Color){0};
-  c_topRight.r = (unsigned char)topRight_0;
-  c_topRight.g = (unsigned char)topRight_1;
-  c_topRight.b = (unsigned char)topRight_2;
-  c_topRight.a = (unsigned char)topRight_3;
-  DrawRectangleGradientEx(c_rec, c_topLeft, c_bottomLeft, c_bottomRight, c_topRight);
+  Color c_col1 = (Color){0};
+  c_col1.r = (unsigned char)col1_0;
+  c_col1.g = (unsigned char)col1_1;
+  c_col1.b = (unsigned char)col1_2;
+  c_col1.a = (unsigned char)col1_3;
+  Color c_col2 = (Color){0};
+  c_col2.r = (unsigned char)col2_0;
+  c_col2.g = (unsigned char)col2_1;
+  c_col2.b = (unsigned char)col2_2;
+  c_col2.a = (unsigned char)col2_3;
+  Color c_col3 = (Color){0};
+  c_col3.r = (unsigned char)col3_0;
+  c_col3.g = (unsigned char)col3_1;
+  c_col3.b = (unsigned char)col3_2;
+  c_col3.a = (unsigned char)col3_3;
+  Color c_col4 = (Color){0};
+  c_col4.r = (unsigned char)col4_0;
+  c_col4.g = (unsigned char)col4_1;
+  c_col4.b = (unsigned char)col4_2;
+  c_col4.a = (unsigned char)col4_3;
+  DrawRectangleGradientEx(c_rec, c_col1, c_col2, c_col3, c_col4);
 }
 void scrl_api_DrawRectangleLines(int32_t posX, int32_t posY, int32_t width, int32_t height, uint8_t color_0, uint8_t color_1, uint8_t color_2, uint8_t color_3) {
   Color c_color = (Color){0};
@@ -1634,7 +1626,7 @@ void scrl_api_DrawRectangleLines(int32_t posX, int32_t posY, int32_t width, int3
   c_color.a = (unsigned char)color_3;
   DrawRectangleLines(posX, posY, width, height, c_color);
 }
-void scrl_api_DrawRectangleLinesEx(double rec_0, double rec_1, double rec_2, double rec_3, double lineThick, uint8_t color_0, uint8_t color_1, uint8_t color_2, uint8_t color_3) {
+void scrl_api_DrawRectangleLinesEx(double rec_0, double rec_1, double rec_2, double rec_3, double thick, uint8_t color_0, uint8_t color_1, uint8_t color_2, uint8_t color_3) {
   Rectangle c_rec = (Rectangle){0};
   c_rec.x = (float)rec_0;
   c_rec.y = (float)rec_1;
@@ -1645,7 +1637,7 @@ void scrl_api_DrawRectangleLinesEx(double rec_0, double rec_1, double rec_2, dou
   c_color.g = (unsigned char)color_1;
   c_color.b = (unsigned char)color_2;
   c_color.a = (unsigned char)color_3;
-  DrawRectangleLinesEx(c_rec, (float)lineThick, c_color);
+  DrawRectangleLinesEx(c_rec, (float)thick, c_color);
 }
 void scrl_api_DrawRectangleRounded(double rec_0, double rec_1, double rec_2, double rec_3, double roundness, int32_t segments, uint8_t color_0, uint8_t color_1, uint8_t color_2, uint8_t color_3) {
   Rectangle c_rec = (Rectangle){0};
@@ -1673,7 +1665,7 @@ void scrl_api_DrawRectangleRoundedLines(double rec_0, double rec_1, double rec_2
   c_color.a = (unsigned char)color_3;
   DrawRectangleRoundedLines(c_rec, (float)roundness, segments, c_color);
 }
-void scrl_api_DrawRectangleRoundedLinesEx(double rec_0, double rec_1, double rec_2, double rec_3, double roundness, int32_t segments, double lineThick, uint8_t color_0, uint8_t color_1, uint8_t color_2, uint8_t color_3) {
+void scrl_api_DrawRectangleRoundedLinesEx(double rec_0, double rec_1, double rec_2, double rec_3, double roundness, int32_t segments, double thick, uint8_t color_0, uint8_t color_1, uint8_t color_2, uint8_t color_3) {
   Rectangle c_rec = (Rectangle){0};
   c_rec.x = (float)rec_0;
   c_rec.y = (float)rec_1;
@@ -1684,73 +1676,7 @@ void scrl_api_DrawRectangleRoundedLinesEx(double rec_0, double rec_1, double rec
   c_color.g = (unsigned char)color_1;
   c_color.b = (unsigned char)color_2;
   c_color.a = (unsigned char)color_3;
-  DrawRectangleRoundedLinesEx(c_rec, (float)roundness, segments, (float)lineThick, c_color);
-}
-void scrl_api_DrawTriangle(double v1_0, double v1_1, double v2_0, double v2_1, double v3_0, double v3_1, uint8_t color_0, uint8_t color_1, uint8_t color_2, uint8_t color_3) {
-  Vector2 c_v1 = (Vector2){0};
-  c_v1.x = (float)v1_0;
-  c_v1.y = (float)v1_1;
-  Vector2 c_v2 = (Vector2){0};
-  c_v2.x = (float)v2_0;
-  c_v2.y = (float)v2_1;
-  Vector2 c_v3 = (Vector2){0};
-  c_v3.x = (float)v3_0;
-  c_v3.y = (float)v3_1;
-  Color c_color = (Color){0};
-  c_color.r = (unsigned char)color_0;
-  c_color.g = (unsigned char)color_1;
-  c_color.b = (unsigned char)color_2;
-  c_color.a = (unsigned char)color_3;
-  DrawTriangle(c_v1, c_v2, c_v3, c_color);
-}
-void scrl_api_DrawTriangleLines(double v1_0, double v1_1, double v2_0, double v2_1, double v3_0, double v3_1, uint8_t color_0, uint8_t color_1, uint8_t color_2, uint8_t color_3) {
-  Vector2 c_v1 = (Vector2){0};
-  c_v1.x = (float)v1_0;
-  c_v1.y = (float)v1_1;
-  Vector2 c_v2 = (Vector2){0};
-  c_v2.x = (float)v2_0;
-  c_v2.y = (float)v2_1;
-  Vector2 c_v3 = (Vector2){0};
-  c_v3.x = (float)v3_0;
-  c_v3.y = (float)v3_1;
-  Color c_color = (Color){0};
-  c_color.r = (unsigned char)color_0;
-  c_color.g = (unsigned char)color_1;
-  c_color.b = (unsigned char)color_2;
-  c_color.a = (unsigned char)color_3;
-  DrawTriangleLines(c_v1, c_v2, c_v3, c_color);
-}
-void scrl_api_DrawTriangleFan(double (*points_read)(int32_t, int32_t, void *), void *points_read_context, int32_t pointCount, uint8_t color_0, uint8_t color_1, uint8_t color_2, uint8_t color_3) {
-  if ((pointCount) < 0) scrl_fail("negative array length");
-  Vector2 *c_points = (Vector2 *)calloc((size_t)(pointCount), sizeof(Vector2));
-  if ((pointCount) > 0 && !c_points) scrl_fail("out of memory");
-  for (int32_t i = 0; i < (pointCount); i++) {
-    c_points[i].x = (float)points_read(i, 0, points_read_context);
-    c_points[i].y = (float)points_read(i, 1, points_read_context);
-  }
-  Color c_color = (Color){0};
-  c_color.r = (unsigned char)color_0;
-  c_color.g = (unsigned char)color_1;
-  c_color.b = (unsigned char)color_2;
-  c_color.a = (unsigned char)color_3;
-  DrawTriangleFan(c_points, pointCount, c_color);
-  free(c_points);
-}
-void scrl_api_DrawTriangleStrip(double (*points_read)(int32_t, int32_t, void *), void *points_read_context, int32_t pointCount, uint8_t color_0, uint8_t color_1, uint8_t color_2, uint8_t color_3) {
-  if ((pointCount) < 0) scrl_fail("negative array length");
-  Vector2 *c_points = (Vector2 *)calloc((size_t)(pointCount), sizeof(Vector2));
-  if ((pointCount) > 0 && !c_points) scrl_fail("out of memory");
-  for (int32_t i = 0; i < (pointCount); i++) {
-    c_points[i].x = (float)points_read(i, 0, points_read_context);
-    c_points[i].y = (float)points_read(i, 1, points_read_context);
-  }
-  Color c_color = (Color){0};
-  c_color.r = (unsigned char)color_0;
-  c_color.g = (unsigned char)color_1;
-  c_color.b = (unsigned char)color_2;
-  c_color.a = (unsigned char)color_3;
-  DrawTriangleStrip(c_points, pointCount, c_color);
-  free(c_points);
+  DrawRectangleRoundedLinesEx(c_rec, (float)roundness, segments, (float)thick, c_color);
 }
 void scrl_api_DrawPoly(double center_0, double center_1, int32_t sides, double radius, double rotation, uint8_t color_0, uint8_t color_1, uint8_t color_2, uint8_t color_3) {
   Vector2 c_center = (Vector2){0};
@@ -1774,7 +1700,7 @@ void scrl_api_DrawPolyLines(double center_0, double center_1, int32_t sides, dou
   c_color.a = (unsigned char)color_3;
   DrawPolyLines(c_center, sides, (float)radius, (float)rotation, c_color);
 }
-void scrl_api_DrawPolyLinesEx(double center_0, double center_1, int32_t sides, double radius, double rotation, double lineThick, uint8_t color_0, uint8_t color_1, uint8_t color_2, uint8_t color_3) {
+void scrl_api_DrawPolyLinesEx(double center_0, double center_1, int32_t sides, double radius, double rotation, double thick, uint8_t color_0, uint8_t color_1, uint8_t color_2, uint8_t color_3) {
   Vector2 c_center = (Vector2){0};
   c_center.x = (float)center_0;
   c_center.y = (float)center_1;
@@ -1783,7 +1709,187 @@ void scrl_api_DrawPolyLinesEx(double center_0, double center_1, int32_t sides, d
   c_color.g = (unsigned char)color_1;
   c_color.b = (unsigned char)color_2;
   c_color.a = (unsigned char)color_3;
-  DrawPolyLinesEx(c_center, sides, (float)radius, (float)rotation, (float)lineThick, c_color);
+  DrawPolyLinesEx(c_center, sides, (float)radius, (float)rotation, (float)thick, c_color);
+}
+void scrl_api_DrawCircle(int32_t centerX, int32_t centerY, double radius, uint8_t color_0, uint8_t color_1, uint8_t color_2, uint8_t color_3) {
+  Color c_color = (Color){0};
+  c_color.r = (unsigned char)color_0;
+  c_color.g = (unsigned char)color_1;
+  c_color.b = (unsigned char)color_2;
+  c_color.a = (unsigned char)color_3;
+  DrawCircle(centerX, centerY, (float)radius, c_color);
+}
+void scrl_api_DrawCircleV(double center_0, double center_1, double radius, uint8_t color_0, uint8_t color_1, uint8_t color_2, uint8_t color_3) {
+  Vector2 c_center = (Vector2){0};
+  c_center.x = (float)center_0;
+  c_center.y = (float)center_1;
+  Color c_color = (Color){0};
+  c_color.r = (unsigned char)color_0;
+  c_color.g = (unsigned char)color_1;
+  c_color.b = (unsigned char)color_2;
+  c_color.a = (unsigned char)color_3;
+  DrawCircleV(c_center, (float)radius, c_color);
+}
+void scrl_api_DrawCircleGradient(double center_0, double center_1, double radius, uint8_t inner_0, uint8_t inner_1, uint8_t inner_2, uint8_t inner_3, uint8_t outer_0, uint8_t outer_1, uint8_t outer_2, uint8_t outer_3) {
+  Vector2 c_center = (Vector2){0};
+  c_center.x = (float)center_0;
+  c_center.y = (float)center_1;
+  Color c_inner = (Color){0};
+  c_inner.r = (unsigned char)inner_0;
+  c_inner.g = (unsigned char)inner_1;
+  c_inner.b = (unsigned char)inner_2;
+  c_inner.a = (unsigned char)inner_3;
+  Color c_outer = (Color){0};
+  c_outer.r = (unsigned char)outer_0;
+  c_outer.g = (unsigned char)outer_1;
+  c_outer.b = (unsigned char)outer_2;
+  c_outer.a = (unsigned char)outer_3;
+  DrawCircleGradient(c_center, (float)radius, c_inner, c_outer);
+}
+void scrl_api_DrawCircleSector(double center_0, double center_1, double radius, double startAngle, double endAngle, int32_t segments, uint8_t color_0, uint8_t color_1, uint8_t color_2, uint8_t color_3) {
+  Vector2 c_center = (Vector2){0};
+  c_center.x = (float)center_0;
+  c_center.y = (float)center_1;
+  Color c_color = (Color){0};
+  c_color.r = (unsigned char)color_0;
+  c_color.g = (unsigned char)color_1;
+  c_color.b = (unsigned char)color_2;
+  c_color.a = (unsigned char)color_3;
+  DrawCircleSector(c_center, (float)radius, (float)startAngle, (float)endAngle, segments, c_color);
+}
+void scrl_api_DrawCircleSectorLines(double center_0, double center_1, double radius, double startAngle, double endAngle, int32_t segments, uint8_t color_0, uint8_t color_1, uint8_t color_2, uint8_t color_3) {
+  Vector2 c_center = (Vector2){0};
+  c_center.x = (float)center_0;
+  c_center.y = (float)center_1;
+  Color c_color = (Color){0};
+  c_color.r = (unsigned char)color_0;
+  c_color.g = (unsigned char)color_1;
+  c_color.b = (unsigned char)color_2;
+  c_color.a = (unsigned char)color_3;
+  DrawCircleSectorLines(c_center, (float)radius, (float)startAngle, (float)endAngle, segments, c_color);
+}
+void scrl_api_DrawCircleSectorLinesEx(double center_0, double center_1, double radius, double startAngle, double endAngle, int32_t segments, double thick, uint8_t color_0, uint8_t color_1, uint8_t color_2, uint8_t color_3) {
+  Vector2 c_center = (Vector2){0};
+  c_center.x = (float)center_0;
+  c_center.y = (float)center_1;
+  Color c_color = (Color){0};
+  c_color.r = (unsigned char)color_0;
+  c_color.g = (unsigned char)color_1;
+  c_color.b = (unsigned char)color_2;
+  c_color.a = (unsigned char)color_3;
+  DrawCircleSectorLinesEx(c_center, (float)radius, (float)startAngle, (float)endAngle, segments, (float)thick, c_color);
+}
+void scrl_api_DrawCircleLines(int32_t centerX, int32_t centerY, double radius, uint8_t color_0, uint8_t color_1, uint8_t color_2, uint8_t color_3) {
+  Color c_color = (Color){0};
+  c_color.r = (unsigned char)color_0;
+  c_color.g = (unsigned char)color_1;
+  c_color.b = (unsigned char)color_2;
+  c_color.a = (unsigned char)color_3;
+  DrawCircleLines(centerX, centerY, (float)radius, c_color);
+}
+void scrl_api_DrawCircleLinesV(double center_0, double center_1, double radius, uint8_t color_0, uint8_t color_1, uint8_t color_2, uint8_t color_3) {
+  Vector2 c_center = (Vector2){0};
+  c_center.x = (float)center_0;
+  c_center.y = (float)center_1;
+  Color c_color = (Color){0};
+  c_color.r = (unsigned char)color_0;
+  c_color.g = (unsigned char)color_1;
+  c_color.b = (unsigned char)color_2;
+  c_color.a = (unsigned char)color_3;
+  DrawCircleLinesV(c_center, (float)radius, c_color);
+}
+void scrl_api_DrawCircleLinesEx(double center_0, double center_1, double radius, double thick, uint8_t color_0, uint8_t color_1, uint8_t color_2, uint8_t color_3) {
+  Vector2 c_center = (Vector2){0};
+  c_center.x = (float)center_0;
+  c_center.y = (float)center_1;
+  Color c_color = (Color){0};
+  c_color.r = (unsigned char)color_0;
+  c_color.g = (unsigned char)color_1;
+  c_color.b = (unsigned char)color_2;
+  c_color.a = (unsigned char)color_3;
+  DrawCircleLinesEx(c_center, (float)radius, (float)thick, c_color);
+}
+void scrl_api_DrawEllipse(int32_t centerX, int32_t centerY, double radiusH, double radiusV, uint8_t color_0, uint8_t color_1, uint8_t color_2, uint8_t color_3) {
+  Color c_color = (Color){0};
+  c_color.r = (unsigned char)color_0;
+  c_color.g = (unsigned char)color_1;
+  c_color.b = (unsigned char)color_2;
+  c_color.a = (unsigned char)color_3;
+  DrawEllipse(centerX, centerY, (float)radiusH, (float)radiusV, c_color);
+}
+void scrl_api_DrawEllipseV(double center_0, double center_1, double radiusH, double radiusV, uint8_t color_0, uint8_t color_1, uint8_t color_2, uint8_t color_3) {
+  Vector2 c_center = (Vector2){0};
+  c_center.x = (float)center_0;
+  c_center.y = (float)center_1;
+  Color c_color = (Color){0};
+  c_color.r = (unsigned char)color_0;
+  c_color.g = (unsigned char)color_1;
+  c_color.b = (unsigned char)color_2;
+  c_color.a = (unsigned char)color_3;
+  DrawEllipseV(c_center, (float)radiusH, (float)radiusV, c_color);
+}
+void scrl_api_DrawEllipseLines(int32_t centerX, int32_t centerY, double radiusH, double radiusV, uint8_t color_0, uint8_t color_1, uint8_t color_2, uint8_t color_3) {
+  Color c_color = (Color){0};
+  c_color.r = (unsigned char)color_0;
+  c_color.g = (unsigned char)color_1;
+  c_color.b = (unsigned char)color_2;
+  c_color.a = (unsigned char)color_3;
+  DrawEllipseLines(centerX, centerY, (float)radiusH, (float)radiusV, c_color);
+}
+void scrl_api_DrawEllipseLinesV(double center_0, double center_1, double radiusH, double radiusV, uint8_t color_0, uint8_t color_1, uint8_t color_2, uint8_t color_3) {
+  Vector2 c_center = (Vector2){0};
+  c_center.x = (float)center_0;
+  c_center.y = (float)center_1;
+  Color c_color = (Color){0};
+  c_color.r = (unsigned char)color_0;
+  c_color.g = (unsigned char)color_1;
+  c_color.b = (unsigned char)color_2;
+  c_color.a = (unsigned char)color_3;
+  DrawEllipseLinesV(c_center, (float)radiusH, (float)radiusV, c_color);
+}
+void scrl_api_DrawEllipseLinesEx(double center_0, double center_1, double radiusH, double radiusV, double thick, uint8_t color_0, uint8_t color_1, uint8_t color_2, uint8_t color_3) {
+  Vector2 c_center = (Vector2){0};
+  c_center.x = (float)center_0;
+  c_center.y = (float)center_1;
+  Color c_color = (Color){0};
+  c_color.r = (unsigned char)color_0;
+  c_color.g = (unsigned char)color_1;
+  c_color.b = (unsigned char)color_2;
+  c_color.a = (unsigned char)color_3;
+  DrawEllipseLinesEx(c_center, (float)radiusH, (float)radiusV, (float)thick, c_color);
+}
+void scrl_api_DrawRing(double center_0, double center_1, double innerRadius, double outerRadius, double startAngle, double endAngle, int32_t segments, uint8_t color_0, uint8_t color_1, uint8_t color_2, uint8_t color_3) {
+  Vector2 c_center = (Vector2){0};
+  c_center.x = (float)center_0;
+  c_center.y = (float)center_1;
+  Color c_color = (Color){0};
+  c_color.r = (unsigned char)color_0;
+  c_color.g = (unsigned char)color_1;
+  c_color.b = (unsigned char)color_2;
+  c_color.a = (unsigned char)color_3;
+  DrawRing(c_center, (float)innerRadius, (float)outerRadius, (float)startAngle, (float)endAngle, segments, c_color);
+}
+void scrl_api_DrawRingLines(double center_0, double center_1, double innerRadius, double outerRadius, double startAngle, double endAngle, int32_t segments, uint8_t color_0, uint8_t color_1, uint8_t color_2, uint8_t color_3) {
+  Vector2 c_center = (Vector2){0};
+  c_center.x = (float)center_0;
+  c_center.y = (float)center_1;
+  Color c_color = (Color){0};
+  c_color.r = (unsigned char)color_0;
+  c_color.g = (unsigned char)color_1;
+  c_color.b = (unsigned char)color_2;
+  c_color.a = (unsigned char)color_3;
+  DrawRingLines(c_center, (float)innerRadius, (float)outerRadius, (float)startAngle, (float)endAngle, segments, c_color);
+}
+void scrl_api_DrawRingLinesEx(double center_0, double center_1, double innerRadius, double outerRadius, double startAngle, double endAngle, int32_t segments, double thick, uint8_t color_0, uint8_t color_1, uint8_t color_2, uint8_t color_3) {
+  Vector2 c_center = (Vector2){0};
+  c_center.x = (float)center_0;
+  c_center.y = (float)center_1;
+  Color c_color = (Color){0};
+  c_color.r = (unsigned char)color_0;
+  c_color.g = (unsigned char)color_1;
+  c_color.b = (unsigned char)color_2;
+  c_color.a = (unsigned char)color_3;
+  DrawRingLinesEx(c_center, (float)innerRadius, (float)outerRadius, (float)startAngle, (float)endAngle, segments, (float)thick, c_color);
 }
 void scrl_api_DrawSplineLinear(double (*points_read)(int32_t, int32_t, void *), void *points_read_context, int32_t pointCount, double thick, uint8_t color_0, uint8_t color_1, uint8_t color_2, uint8_t color_3) {
   if ((pointCount) < 0) scrl_fail("negative array length");
@@ -1998,7 +2104,7 @@ void scrl_api_GetSplinePointCatmullRom(double p1_0, double p1_1, double p2_0, do
   Vector2 result = GetSplinePointCatmullRom(c_p1, c_p2, c_p3, c_p4, (float)t);
   callback(result.x, result.y, context);
 }
-void scrl_api_GetSplinePointBezierQuad(double p1_0, double p1_1, double c2_0, double c2_1, double p3_0, double p3_1, double t, void (*callback)(double, double, void *), void *context) {
+void scrl_api_GetSplinePointBezierQuadratic(double p1_0, double p1_1, double c2_0, double c2_1, double p3_0, double p3_1, double t, void (*callback)(double, double, void *), void *context) {
   Vector2 c_p1 = (Vector2){0};
   c_p1.x = (float)p1_0;
   c_p1.y = (float)p1_1;
@@ -2008,7 +2114,7 @@ void scrl_api_GetSplinePointBezierQuad(double p1_0, double p1_1, double c2_0, do
   Vector2 c_p3 = (Vector2){0};
   c_p3.x = (float)p3_0;
   c_p3.y = (float)p3_1;
-  Vector2 result = GetSplinePointBezierQuad(c_p1, c_c2, c_p3, (float)t);
+  Vector2 result = GetSplinePointBezierQuadratic(c_p1, c_c2, c_p3, (float)t);
   callback(result.x, result.y, context);
 }
 void scrl_api_GetSplinePointBezierCubic(double p1_0, double p1_1, double c2_0, double c2_1, double c3_0, double c3_1, double p4_0, double p4_1, double t, void (*callback)(double, double, void *), void *context) {
@@ -2513,9 +2619,9 @@ void scrl_api_ImageColorGrayscale(uint32_t image) {
   Image *c_image = &scrl_resource_get(image, SCRL_RESOURCE_IMAGE)->value.image;
   ImageColorGrayscale(c_image);
 }
-void scrl_api_ImageColorContrast(uint32_t image, double contrast) {
+void scrl_api_ImageColorContrast(uint32_t image, int32_t contrast) {
   Image *c_image = &scrl_resource_get(image, SCRL_RESOURCE_IMAGE)->value.image;
-  ImageColorContrast(c_image, (float)contrast);
+  ImageColorContrast(c_image, contrast);
 }
 void scrl_api_ImageColorBrightness(uint32_t image, int32_t brightness) {
   Image *c_image = &scrl_resource_get(image, SCRL_RESOURCE_IMAGE)->value.image;
@@ -2614,99 +2720,22 @@ void scrl_api_ImageDrawLineEx(uint32_t dst, double start_0, double start_1, doub
   c_color.a = (unsigned char)color_3;
   ImageDrawLineEx(c_dst, c_start, c_end, thick, c_color);
 }
-void scrl_api_ImageDrawCircle(uint32_t dst, int32_t centerX, int32_t centerY, int32_t radius, uint8_t color_0, uint8_t color_1, uint8_t color_2, uint8_t color_3) {
+void scrl_api_ImageDrawLineStrip(uint32_t dst, double (*points_read)(int32_t, int32_t, void *), void *points_read_context, int32_t pointCount, uint8_t color_0, uint8_t color_1, uint8_t color_2, uint8_t color_3) {
   Image *c_dst = &scrl_resource_get(dst, SCRL_RESOURCE_IMAGE)->value.image;
+  if ((pointCount) < 0) scrl_fail("negative array length");
+  Vector2 *c_points = (Vector2 *)calloc((size_t)(pointCount), sizeof(Vector2));
+  if ((pointCount) > 0 && !c_points) scrl_fail("out of memory");
+  for (int32_t i = 0; i < (pointCount); i++) {
+    c_points[i].x = (float)points_read(i, 0, points_read_context);
+    c_points[i].y = (float)points_read(i, 1, points_read_context);
+  }
   Color c_color = (Color){0};
   c_color.r = (unsigned char)color_0;
   c_color.g = (unsigned char)color_1;
   c_color.b = (unsigned char)color_2;
   c_color.a = (unsigned char)color_3;
-  ImageDrawCircle(c_dst, centerX, centerY, radius, c_color);
-}
-void scrl_api_ImageDrawCircleV(uint32_t dst, double center_0, double center_1, int32_t radius, uint8_t color_0, uint8_t color_1, uint8_t color_2, uint8_t color_3) {
-  Image *c_dst = &scrl_resource_get(dst, SCRL_RESOURCE_IMAGE)->value.image;
-  Vector2 c_center = (Vector2){0};
-  c_center.x = (float)center_0;
-  c_center.y = (float)center_1;
-  Color c_color = (Color){0};
-  c_color.r = (unsigned char)color_0;
-  c_color.g = (unsigned char)color_1;
-  c_color.b = (unsigned char)color_2;
-  c_color.a = (unsigned char)color_3;
-  ImageDrawCircleV(c_dst, c_center, radius, c_color);
-}
-void scrl_api_ImageDrawCircleLines(uint32_t dst, int32_t centerX, int32_t centerY, int32_t radius, uint8_t color_0, uint8_t color_1, uint8_t color_2, uint8_t color_3) {
-  Image *c_dst = &scrl_resource_get(dst, SCRL_RESOURCE_IMAGE)->value.image;
-  Color c_color = (Color){0};
-  c_color.r = (unsigned char)color_0;
-  c_color.g = (unsigned char)color_1;
-  c_color.b = (unsigned char)color_2;
-  c_color.a = (unsigned char)color_3;
-  ImageDrawCircleLines(c_dst, centerX, centerY, radius, c_color);
-}
-void scrl_api_ImageDrawCircleLinesV(uint32_t dst, double center_0, double center_1, int32_t radius, uint8_t color_0, uint8_t color_1, uint8_t color_2, uint8_t color_3) {
-  Image *c_dst = &scrl_resource_get(dst, SCRL_RESOURCE_IMAGE)->value.image;
-  Vector2 c_center = (Vector2){0};
-  c_center.x = (float)center_0;
-  c_center.y = (float)center_1;
-  Color c_color = (Color){0};
-  c_color.r = (unsigned char)color_0;
-  c_color.g = (unsigned char)color_1;
-  c_color.b = (unsigned char)color_2;
-  c_color.a = (unsigned char)color_3;
-  ImageDrawCircleLinesV(c_dst, c_center, radius, c_color);
-}
-void scrl_api_ImageDrawRectangle(uint32_t dst, int32_t posX, int32_t posY, int32_t width, int32_t height, uint8_t color_0, uint8_t color_1, uint8_t color_2, uint8_t color_3) {
-  Image *c_dst = &scrl_resource_get(dst, SCRL_RESOURCE_IMAGE)->value.image;
-  Color c_color = (Color){0};
-  c_color.r = (unsigned char)color_0;
-  c_color.g = (unsigned char)color_1;
-  c_color.b = (unsigned char)color_2;
-  c_color.a = (unsigned char)color_3;
-  ImageDrawRectangle(c_dst, posX, posY, width, height, c_color);
-}
-void scrl_api_ImageDrawRectangleV(uint32_t dst, double position_0, double position_1, double size_0, double size_1, uint8_t color_0, uint8_t color_1, uint8_t color_2, uint8_t color_3) {
-  Image *c_dst = &scrl_resource_get(dst, SCRL_RESOURCE_IMAGE)->value.image;
-  Vector2 c_position = (Vector2){0};
-  c_position.x = (float)position_0;
-  c_position.y = (float)position_1;
-  Vector2 c_size = (Vector2){0};
-  c_size.x = (float)size_0;
-  c_size.y = (float)size_1;
-  Color c_color = (Color){0};
-  c_color.r = (unsigned char)color_0;
-  c_color.g = (unsigned char)color_1;
-  c_color.b = (unsigned char)color_2;
-  c_color.a = (unsigned char)color_3;
-  ImageDrawRectangleV(c_dst, c_position, c_size, c_color);
-}
-void scrl_api_ImageDrawRectangleRec(uint32_t dst, double rec_0, double rec_1, double rec_2, double rec_3, uint8_t color_0, uint8_t color_1, uint8_t color_2, uint8_t color_3) {
-  Image *c_dst = &scrl_resource_get(dst, SCRL_RESOURCE_IMAGE)->value.image;
-  Rectangle c_rec = (Rectangle){0};
-  c_rec.x = (float)rec_0;
-  c_rec.y = (float)rec_1;
-  c_rec.width = (float)rec_2;
-  c_rec.height = (float)rec_3;
-  Color c_color = (Color){0};
-  c_color.r = (unsigned char)color_0;
-  c_color.g = (unsigned char)color_1;
-  c_color.b = (unsigned char)color_2;
-  c_color.a = (unsigned char)color_3;
-  ImageDrawRectangleRec(c_dst, c_rec, c_color);
-}
-void scrl_api_ImageDrawRectangleLines(uint32_t dst, double rec_0, double rec_1, double rec_2, double rec_3, int32_t thick, uint8_t color_0, uint8_t color_1, uint8_t color_2, uint8_t color_3) {
-  Image *c_dst = &scrl_resource_get(dst, SCRL_RESOURCE_IMAGE)->value.image;
-  Rectangle c_rec = (Rectangle){0};
-  c_rec.x = (float)rec_0;
-  c_rec.y = (float)rec_1;
-  c_rec.width = (float)rec_2;
-  c_rec.height = (float)rec_3;
-  Color c_color = (Color){0};
-  c_color.r = (unsigned char)color_0;
-  c_color.g = (unsigned char)color_1;
-  c_color.b = (unsigned char)color_2;
-  c_color.a = (unsigned char)color_3;
-  ImageDrawRectangleLines(c_dst, c_rec, thick, c_color);
+  ImageDrawLineStrip(c_dst, c_points, pointCount, c_color);
+  free(c_points);
 }
 void scrl_api_ImageDrawTriangle(uint32_t dst, double v1_0, double v1_1, double v2_0, double v2_1, double v3_0, double v3_1, uint8_t color_0, uint8_t color_1, uint8_t color_2, uint8_t color_3) {
   Image *c_dst = &scrl_resource_get(dst, SCRL_RESOURCE_IMAGE)->value.image;
@@ -2726,7 +2755,7 @@ void scrl_api_ImageDrawTriangle(uint32_t dst, double v1_0, double v1_1, double v
   c_color.a = (unsigned char)color_3;
   ImageDrawTriangle(c_dst, c_v1, c_v2, c_v3, c_color);
 }
-void scrl_api_ImageDrawTriangleEx(uint32_t dst, double v1_0, double v1_1, double v2_0, double v2_1, double v3_0, double v3_1, uint8_t c1_0, uint8_t c1_1, uint8_t c1_2, uint8_t c1_3, uint8_t c2_0, uint8_t c2_1, uint8_t c2_2, uint8_t c2_3, uint8_t c3_0, uint8_t c3_1, uint8_t c3_2, uint8_t c3_3) {
+void scrl_api_ImageDrawTriangleGradient(uint32_t dst, double v1_0, double v1_1, double v2_0, double v2_1, double v3_0, double v3_1, uint8_t c1_0, uint8_t c1_1, uint8_t c1_2, uint8_t c1_3, uint8_t c2_0, uint8_t c2_1, uint8_t c2_2, uint8_t c2_3, uint8_t c3_0, uint8_t c3_1, uint8_t c3_2, uint8_t c3_3) {
   Image *c_dst = &scrl_resource_get(dst, SCRL_RESOURCE_IMAGE)->value.image;
   Vector2 c_v1 = (Vector2){0};
   c_v1.x = (float)v1_0;
@@ -2752,7 +2781,7 @@ void scrl_api_ImageDrawTriangleEx(uint32_t dst, double v1_0, double v1_1, double
   c_c3.g = (unsigned char)c3_1;
   c_c3.b = (unsigned char)c3_2;
   c_c3.a = (unsigned char)c3_3;
-  ImageDrawTriangleEx(c_dst, c_v1, c_v2, c_v3, c_c1, c_c2, c_c3);
+  ImageDrawTriangleGradient(c_dst, c_v1, c_v2, c_v3, c_c1, c_c2, c_c3);
 }
 void scrl_api_ImageDrawTriangleLines(uint32_t dst, double v1_0, double v1_1, double v2_0, double v2_1, double v3_0, double v3_1, uint8_t color_0, uint8_t color_1, uint8_t color_2, uint8_t color_3) {
   Image *c_dst = &scrl_resource_get(dst, SCRL_RESOURCE_IMAGE)->value.image;
@@ -2806,7 +2835,214 @@ void scrl_api_ImageDrawTriangleStrip(uint32_t dst, double (*points_read)(int32_t
   ImageDrawTriangleStrip(c_dst, c_points, pointCount, c_color);
   free(c_points);
 }
-void scrl_api_ImageDraw(uint32_t dst, uint32_t src, double srcRec_0, double srcRec_1, double srcRec_2, double srcRec_3, double dstRec_0, double dstRec_1, double dstRec_2, double dstRec_3, uint8_t tint_0, uint8_t tint_1, uint8_t tint_2, uint8_t tint_3) {
+void scrl_api_ImageDrawRectangle(uint32_t dst, int32_t posX, int32_t posY, int32_t width, int32_t height, uint8_t color_0, uint8_t color_1, uint8_t color_2, uint8_t color_3) {
+  Image *c_dst = &scrl_resource_get(dst, SCRL_RESOURCE_IMAGE)->value.image;
+  Color c_color = (Color){0};
+  c_color.r = (unsigned char)color_0;
+  c_color.g = (unsigned char)color_1;
+  c_color.b = (unsigned char)color_2;
+  c_color.a = (unsigned char)color_3;
+  ImageDrawRectangle(c_dst, posX, posY, width, height, c_color);
+}
+void scrl_api_ImageDrawRectangleV(uint32_t dst, double position_0, double position_1, double size_0, double size_1, uint8_t color_0, uint8_t color_1, uint8_t color_2, uint8_t color_3) {
+  Image *c_dst = &scrl_resource_get(dst, SCRL_RESOURCE_IMAGE)->value.image;
+  Vector2 c_position = (Vector2){0};
+  c_position.x = (float)position_0;
+  c_position.y = (float)position_1;
+  Vector2 c_size = (Vector2){0};
+  c_size.x = (float)size_0;
+  c_size.y = (float)size_1;
+  Color c_color = (Color){0};
+  c_color.r = (unsigned char)color_0;
+  c_color.g = (unsigned char)color_1;
+  c_color.b = (unsigned char)color_2;
+  c_color.a = (unsigned char)color_3;
+  ImageDrawRectangleV(c_dst, c_position, c_size, c_color);
+}
+void scrl_api_ImageDrawRectangleRec(uint32_t dst, double rec_0, double rec_1, double rec_2, double rec_3, uint8_t color_0, uint8_t color_1, uint8_t color_2, uint8_t color_3) {
+  Image *c_dst = &scrl_resource_get(dst, SCRL_RESOURCE_IMAGE)->value.image;
+  Rectangle c_rec = (Rectangle){0};
+  c_rec.x = (float)rec_0;
+  c_rec.y = (float)rec_1;
+  c_rec.width = (float)rec_2;
+  c_rec.height = (float)rec_3;
+  Color c_color = (Color){0};
+  c_color.r = (unsigned char)color_0;
+  c_color.g = (unsigned char)color_1;
+  c_color.b = (unsigned char)color_2;
+  c_color.a = (unsigned char)color_3;
+  ImageDrawRectangleRec(c_dst, c_rec, c_color);
+}
+void scrl_api_ImageDrawRectanglePro(uint32_t dst, double rec_0, double rec_1, double rec_2, double rec_3, double origin_0, double origin_1, double rotation, uint8_t color_0, uint8_t color_1, uint8_t color_2, uint8_t color_3) {
+  Image *c_dst = &scrl_resource_get(dst, SCRL_RESOURCE_IMAGE)->value.image;
+  Rectangle c_rec = (Rectangle){0};
+  c_rec.x = (float)rec_0;
+  c_rec.y = (float)rec_1;
+  c_rec.width = (float)rec_2;
+  c_rec.height = (float)rec_3;
+  Vector2 c_origin = (Vector2){0};
+  c_origin.x = (float)origin_0;
+  c_origin.y = (float)origin_1;
+  Color c_color = (Color){0};
+  c_color.r = (unsigned char)color_0;
+  c_color.g = (unsigned char)color_1;
+  c_color.b = (unsigned char)color_2;
+  c_color.a = (unsigned char)color_3;
+  ImageDrawRectanglePro(c_dst, c_rec, c_origin, (float)rotation, c_color);
+}
+void scrl_api_ImageDrawRectangleLines(uint32_t dst, int32_t posX, int32_t posY, int32_t width, int32_t height, uint8_t color_0, uint8_t color_1, uint8_t color_2, uint8_t color_3) {
+  Image *c_dst = &scrl_resource_get(dst, SCRL_RESOURCE_IMAGE)->value.image;
+  Color c_color = (Color){0};
+  c_color.r = (unsigned char)color_0;
+  c_color.g = (unsigned char)color_1;
+  c_color.b = (unsigned char)color_2;
+  c_color.a = (unsigned char)color_3;
+  ImageDrawRectangleLines(c_dst, posX, posY, width, height, c_color);
+}
+void scrl_api_ImageDrawRectangleLinesEx(uint32_t dst, double rec_0, double rec_1, double rec_2, double rec_3, int32_t thick, uint8_t color_0, uint8_t color_1, uint8_t color_2, uint8_t color_3) {
+  Image *c_dst = &scrl_resource_get(dst, SCRL_RESOURCE_IMAGE)->value.image;
+  Rectangle c_rec = (Rectangle){0};
+  c_rec.x = (float)rec_0;
+  c_rec.y = (float)rec_1;
+  c_rec.width = (float)rec_2;
+  c_rec.height = (float)rec_3;
+  Color c_color = (Color){0};
+  c_color.r = (unsigned char)color_0;
+  c_color.g = (unsigned char)color_1;
+  c_color.b = (unsigned char)color_2;
+  c_color.a = (unsigned char)color_3;
+  ImageDrawRectangleLinesEx(c_dst, c_rec, thick, c_color);
+}
+void scrl_api_ImageDrawRectangleGradientEx(uint32_t dst, double rec_0, double rec_1, double rec_2, double rec_3, uint8_t col1_0, uint8_t col1_1, uint8_t col1_2, uint8_t col1_3, uint8_t col2_0, uint8_t col2_1, uint8_t col2_2, uint8_t col2_3, uint8_t col3_0, uint8_t col3_1, uint8_t col3_2, uint8_t col3_3, uint8_t col4_0, uint8_t col4_1, uint8_t col4_2, uint8_t col4_3) {
+  Image *c_dst = &scrl_resource_get(dst, SCRL_RESOURCE_IMAGE)->value.image;
+  Rectangle c_rec = (Rectangle){0};
+  c_rec.x = (float)rec_0;
+  c_rec.y = (float)rec_1;
+  c_rec.width = (float)rec_2;
+  c_rec.height = (float)rec_3;
+  Color c_col1 = (Color){0};
+  c_col1.r = (unsigned char)col1_0;
+  c_col1.g = (unsigned char)col1_1;
+  c_col1.b = (unsigned char)col1_2;
+  c_col1.a = (unsigned char)col1_3;
+  Color c_col2 = (Color){0};
+  c_col2.r = (unsigned char)col2_0;
+  c_col2.g = (unsigned char)col2_1;
+  c_col2.b = (unsigned char)col2_2;
+  c_col2.a = (unsigned char)col2_3;
+  Color c_col3 = (Color){0};
+  c_col3.r = (unsigned char)col3_0;
+  c_col3.g = (unsigned char)col3_1;
+  c_col3.b = (unsigned char)col3_2;
+  c_col3.a = (unsigned char)col3_3;
+  Color c_col4 = (Color){0};
+  c_col4.r = (unsigned char)col4_0;
+  c_col4.g = (unsigned char)col4_1;
+  c_col4.b = (unsigned char)col4_2;
+  c_col4.a = (unsigned char)col4_3;
+  ImageDrawRectangleGradientEx(c_dst, c_rec, c_col1, c_col2, c_col3, c_col4);
+}
+void scrl_api_ImageDrawCircle(uint32_t dst, int32_t centerX, int32_t centerY, int32_t radius, uint8_t color_0, uint8_t color_1, uint8_t color_2, uint8_t color_3) {
+  Image *c_dst = &scrl_resource_get(dst, SCRL_RESOURCE_IMAGE)->value.image;
+  Color c_color = (Color){0};
+  c_color.r = (unsigned char)color_0;
+  c_color.g = (unsigned char)color_1;
+  c_color.b = (unsigned char)color_2;
+  c_color.a = (unsigned char)color_3;
+  ImageDrawCircle(c_dst, centerX, centerY, radius, c_color);
+}
+void scrl_api_ImageDrawCircleV(uint32_t dst, double center_0, double center_1, int32_t radius, uint8_t color_0, uint8_t color_1, uint8_t color_2, uint8_t color_3) {
+  Image *c_dst = &scrl_resource_get(dst, SCRL_RESOURCE_IMAGE)->value.image;
+  Vector2 c_center = (Vector2){0};
+  c_center.x = (float)center_0;
+  c_center.y = (float)center_1;
+  Color c_color = (Color){0};
+  c_color.r = (unsigned char)color_0;
+  c_color.g = (unsigned char)color_1;
+  c_color.b = (unsigned char)color_2;
+  c_color.a = (unsigned char)color_3;
+  ImageDrawCircleV(c_dst, c_center, radius, c_color);
+}
+void scrl_api_ImageDrawCircleLines(uint32_t dst, int32_t centerX, int32_t centerY, int32_t radius, uint8_t color_0, uint8_t color_1, uint8_t color_2, uint8_t color_3) {
+  Image *c_dst = &scrl_resource_get(dst, SCRL_RESOURCE_IMAGE)->value.image;
+  Color c_color = (Color){0};
+  c_color.r = (unsigned char)color_0;
+  c_color.g = (unsigned char)color_1;
+  c_color.b = (unsigned char)color_2;
+  c_color.a = (unsigned char)color_3;
+  ImageDrawCircleLines(c_dst, centerX, centerY, radius, c_color);
+}
+void scrl_api_ImageDrawCircleLinesV(uint32_t dst, double center_0, double center_1, int32_t radius, uint8_t color_0, uint8_t color_1, uint8_t color_2, uint8_t color_3) {
+  Image *c_dst = &scrl_resource_get(dst, SCRL_RESOURCE_IMAGE)->value.image;
+  Vector2 c_center = (Vector2){0};
+  c_center.x = (float)center_0;
+  c_center.y = (float)center_1;
+  Color c_color = (Color){0};
+  c_color.r = (unsigned char)color_0;
+  c_color.g = (unsigned char)color_1;
+  c_color.b = (unsigned char)color_2;
+  c_color.a = (unsigned char)color_3;
+  ImageDrawCircleLinesV(c_dst, c_center, radius, c_color);
+}
+void scrl_api_ImageDrawCircleGradient(uint32_t dst, double center_0, double center_1, double radius, uint8_t inner_0, uint8_t inner_1, uint8_t inner_2, uint8_t inner_3, uint8_t outer_0, uint8_t outer_1, uint8_t outer_2, uint8_t outer_3) {
+  Image *c_dst = &scrl_resource_get(dst, SCRL_RESOURCE_IMAGE)->value.image;
+  Vector2 c_center = (Vector2){0};
+  c_center.x = (float)center_0;
+  c_center.y = (float)center_1;
+  Color c_inner = (Color){0};
+  c_inner.r = (unsigned char)inner_0;
+  c_inner.g = (unsigned char)inner_1;
+  c_inner.b = (unsigned char)inner_2;
+  c_inner.a = (unsigned char)inner_3;
+  Color c_outer = (Color){0};
+  c_outer.r = (unsigned char)outer_0;
+  c_outer.g = (unsigned char)outer_1;
+  c_outer.b = (unsigned char)outer_2;
+  c_outer.a = (unsigned char)outer_3;
+  ImageDrawCircleGradient(c_dst, c_center, (float)radius, c_inner, c_outer);
+}
+void scrl_api_ImageDrawImage(uint32_t dst, uint32_t src, int32_t posX, int32_t posY, uint8_t tint_0, uint8_t tint_1, uint8_t tint_2, uint8_t tint_3) {
+  Image *c_dst = &scrl_resource_get(dst, SCRL_RESOURCE_IMAGE)->value.image;
+  Image c_src = scrl_resource_get(src, SCRL_RESOURCE_IMAGE)->value.image;
+  Color c_tint = (Color){0};
+  c_tint.r = (unsigned char)tint_0;
+  c_tint.g = (unsigned char)tint_1;
+  c_tint.b = (unsigned char)tint_2;
+  c_tint.a = (unsigned char)tint_3;
+  ImageDrawImage(c_dst, c_src, posX, posY, c_tint);
+}
+void scrl_api_ImageDrawImageEx(uint32_t dst, uint32_t src, double position_0, double position_1, double rotation, double scale, uint8_t tint_0, uint8_t tint_1, uint8_t tint_2, uint8_t tint_3) {
+  Image *c_dst = &scrl_resource_get(dst, SCRL_RESOURCE_IMAGE)->value.image;
+  Image c_src = scrl_resource_get(src, SCRL_RESOURCE_IMAGE)->value.image;
+  Vector2 c_position = (Vector2){0};
+  c_position.x = (float)position_0;
+  c_position.y = (float)position_1;
+  Color c_tint = (Color){0};
+  c_tint.r = (unsigned char)tint_0;
+  c_tint.g = (unsigned char)tint_1;
+  c_tint.b = (unsigned char)tint_2;
+  c_tint.a = (unsigned char)tint_3;
+  ImageDrawImageEx(c_dst, c_src, c_position, (float)rotation, (float)scale, c_tint);
+}
+void scrl_api_ImageDrawImageRec(uint32_t dst, uint32_t src, double srcRec_0, double srcRec_1, double srcRec_2, double srcRec_3, double position_0, double position_1, uint8_t tint_0, uint8_t tint_1, uint8_t tint_2, uint8_t tint_3) {
+  Image *c_dst = &scrl_resource_get(dst, SCRL_RESOURCE_IMAGE)->value.image;
+  Image c_src = scrl_resource_get(src, SCRL_RESOURCE_IMAGE)->value.image;
+  Rectangle c_srcRec = (Rectangle){0};
+  c_srcRec.x = (float)srcRec_0;
+  c_srcRec.y = (float)srcRec_1;
+  c_srcRec.width = (float)srcRec_2;
+  c_srcRec.height = (float)srcRec_3;
+  Vector2 c_position = (Vector2){0};
+  c_position.x = (float)position_0;
+  c_position.y = (float)position_1;
+  Color c_tint = (Color){0};
+  c_tint.r = (unsigned char)tint_0;
+  c_tint.g = (unsigned char)tint_1;
+  c_tint.b = (unsigned char)tint_2;
+  c_tint.a = (unsigned char)tint_3;
+  ImageDrawImageRec(c_dst, c_src, c_srcRec, c_position, c_tint);
+}
+void scrl_api_ImageDrawImagePro(uint32_t dst, uint32_t src, double srcRec_0, double srcRec_1, double srcRec_2, double srcRec_3, double dstRec_0, double dstRec_1, double dstRec_2, double dstRec_3, double origin_0, double origin_1, double rotation, uint8_t tint_0, uint8_t tint_1, uint8_t tint_2, uint8_t tint_3) {
   Image *c_dst = &scrl_resource_get(dst, SCRL_RESOURCE_IMAGE)->value.image;
   Image c_src = scrl_resource_get(src, SCRL_RESOURCE_IMAGE)->value.image;
   Rectangle c_srcRec = (Rectangle){0};
@@ -2819,12 +3055,15 @@ void scrl_api_ImageDraw(uint32_t dst, uint32_t src, double srcRec_0, double srcR
   c_dstRec.y = (float)dstRec_1;
   c_dstRec.width = (float)dstRec_2;
   c_dstRec.height = (float)dstRec_3;
+  Vector2 c_origin = (Vector2){0};
+  c_origin.x = (float)origin_0;
+  c_origin.y = (float)origin_1;
   Color c_tint = (Color){0};
   c_tint.r = (unsigned char)tint_0;
   c_tint.g = (unsigned char)tint_1;
   c_tint.b = (unsigned char)tint_2;
   c_tint.a = (unsigned char)tint_3;
-  ImageDraw(c_dst, c_src, c_srcRec, c_dstRec, c_tint);
+  ImageDrawImagePro(c_dst, c_src, c_srcRec, c_dstRec, c_origin, (float)rotation, c_tint);
 }
 void scrl_api_ImageDrawText(uint32_t dst, const uint8_t *text, size_t text_length, uint8_t text_present, int32_t posX, int32_t posY, int32_t fontSize, uint8_t color_0, uint8_t color_1, uint8_t color_2, uint8_t color_3) {
   Image *c_dst = &scrl_resource_get(dst, SCRL_RESOURCE_IMAGE)->value.image;
@@ -2850,6 +3089,24 @@ void scrl_api_ImageDrawTextEx(uint32_t dst, uint32_t font, const uint8_t *text, 
   c_tint.b = (unsigned char)tint_2;
   c_tint.a = (unsigned char)tint_3;
   ImageDrawTextEx(c_dst, c_font, c_text, c_position, (float)fontSize, (float)spacing, c_tint);
+  free(c_text);
+}
+void scrl_api_ImageDrawTextPro(uint32_t dst, uint32_t font, const uint8_t *text, size_t text_length, uint8_t text_present, double position_0, double position_1, double origin_0, double origin_1, double rotation, double fontSize, double spacing, uint8_t tint_0, uint8_t tint_1, uint8_t tint_2, uint8_t tint_3) {
+  Image *c_dst = &scrl_resource_get(dst, SCRL_RESOURCE_IMAGE)->value.image;
+  Font c_font = scrl_resource_get(font, SCRL_RESOURCE_FONT)->value.font;
+  char *c_text = scrl_string_copy(text, text_length, text_present);
+  Vector2 c_position = (Vector2){0};
+  c_position.x = (float)position_0;
+  c_position.y = (float)position_1;
+  Vector2 c_origin = (Vector2){0};
+  c_origin.x = (float)origin_0;
+  c_origin.y = (float)origin_1;
+  Color c_tint = (Color){0};
+  c_tint.r = (unsigned char)tint_0;
+  c_tint.g = (unsigned char)tint_1;
+  c_tint.b = (unsigned char)tint_2;
+  c_tint.a = (unsigned char)tint_3;
+  ImageDrawTextPro(c_dst, c_font, c_text, c_position, c_origin, (float)rotation, (float)fontSize, (float)spacing, c_tint);
   free(c_text);
 }
 uint32_t scrl_api_LoadTexture(const uint8_t *fileName, size_t fileName_length, uint8_t fileName_present) {
@@ -2879,6 +3136,13 @@ uint32_t scrl_api_LoadTextureCubemap(uint32_t image, int32_t layout) {
 }
 uint32_t scrl_api_LoadRenderTexture(int32_t width, int32_t height) {
   RenderTexture result = LoadRenderTexture(width, height);
+  ScrlResourceValue value = {0};
+  value.renderTexture = result;
+  uint32_t scrl_result = scrl_resource_add(SCRL_RESOURCE_RENDER_TEXTURE, value, 1);
+  return scrl_result;
+}
+uint32_t scrl_api_LoadRenderTextureEx(int32_t width, int32_t height, int32_t format) {
+  RenderTexture result = LoadRenderTextureEx(width, height, format);
   ScrlResourceValue value = {0};
   value.renderTexture = result;
   uint32_t scrl_result = scrl_resource_add(SCRL_RESOURCE_RENDER_TEXTURE, value, 1);
@@ -2966,13 +3230,13 @@ void scrl_api_DrawTextureEx(uint32_t texture, double position_0, double position
   c_tint.a = (unsigned char)tint_3;
   DrawTextureEx(c_texture, c_position, (float)rotation, (float)scale, c_tint);
 }
-void scrl_api_DrawTextureRec(uint32_t texture, double source_0, double source_1, double source_2, double source_3, double position_0, double position_1, uint8_t tint_0, uint8_t tint_1, uint8_t tint_2, uint8_t tint_3) {
+void scrl_api_DrawTextureRec(uint32_t texture, double rec_0, double rec_1, double rec_2, double rec_3, double position_0, double position_1, uint8_t tint_0, uint8_t tint_1, uint8_t tint_2, uint8_t tint_3) {
   Texture c_texture = scrl_resource_get(texture, SCRL_RESOURCE_TEXTURE)->value.texture;
-  Rectangle c_source = (Rectangle){0};
-  c_source.x = (float)source_0;
-  c_source.y = (float)source_1;
-  c_source.width = (float)source_2;
-  c_source.height = (float)source_3;
+  Rectangle c_rec = (Rectangle){0};
+  c_rec.x = (float)rec_0;
+  c_rec.y = (float)rec_1;
+  c_rec.width = (float)rec_2;
+  c_rec.height = (float)rec_3;
   Vector2 c_position = (Vector2){0};
   c_position.x = (float)position_0;
   c_position.y = (float)position_1;
@@ -2981,20 +3245,20 @@ void scrl_api_DrawTextureRec(uint32_t texture, double source_0, double source_1,
   c_tint.g = (unsigned char)tint_1;
   c_tint.b = (unsigned char)tint_2;
   c_tint.a = (unsigned char)tint_3;
-  DrawTextureRec(c_texture, c_source, c_position, c_tint);
+  DrawTextureRec(c_texture, c_rec, c_position, c_tint);
 }
-void scrl_api_DrawTexturePro(uint32_t texture, double source_0, double source_1, double source_2, double source_3, double dest_0, double dest_1, double dest_2, double dest_3, double origin_0, double origin_1, double rotation, uint8_t tint_0, uint8_t tint_1, uint8_t tint_2, uint8_t tint_3) {
+void scrl_api_DrawTexturePro(uint32_t texture, double srcrec_0, double srcrec_1, double srcrec_2, double srcrec_3, double dstrec_0, double dstrec_1, double dstrec_2, double dstrec_3, double origin_0, double origin_1, double rotation, uint8_t tint_0, uint8_t tint_1, uint8_t tint_2, uint8_t tint_3) {
   Texture c_texture = scrl_resource_get(texture, SCRL_RESOURCE_TEXTURE)->value.texture;
-  Rectangle c_source = (Rectangle){0};
-  c_source.x = (float)source_0;
-  c_source.y = (float)source_1;
-  c_source.width = (float)source_2;
-  c_source.height = (float)source_3;
-  Rectangle c_dest = (Rectangle){0};
-  c_dest.x = (float)dest_0;
-  c_dest.y = (float)dest_1;
-  c_dest.width = (float)dest_2;
-  c_dest.height = (float)dest_3;
+  Rectangle c_srcrec = (Rectangle){0};
+  c_srcrec.x = (float)srcrec_0;
+  c_srcrec.y = (float)srcrec_1;
+  c_srcrec.width = (float)srcrec_2;
+  c_srcrec.height = (float)srcrec_3;
+  Rectangle c_dstrec = (Rectangle){0};
+  c_dstrec.x = (float)dstrec_0;
+  c_dstrec.y = (float)dstrec_1;
+  c_dstrec.width = (float)dstrec_2;
+  c_dstrec.height = (float)dstrec_3;
   Vector2 c_origin = (Vector2){0};
   c_origin.x = (float)origin_0;
   c_origin.y = (float)origin_1;
@@ -3003,9 +3267,9 @@ void scrl_api_DrawTexturePro(uint32_t texture, double source_0, double source_1,
   c_tint.g = (unsigned char)tint_1;
   c_tint.b = (unsigned char)tint_2;
   c_tint.a = (unsigned char)tint_3;
-  DrawTexturePro(c_texture, c_source, c_dest, c_origin, (float)rotation, c_tint);
+  DrawTexturePro(c_texture, c_srcrec, c_dstrec, c_origin, (float)rotation, c_tint);
 }
-void scrl_api_DrawTextureNPatch(uint32_t texture, double nPatchInfo_0, double nPatchInfo_1, double nPatchInfo_2, double nPatchInfo_3, int32_t nPatchInfo_4, int32_t nPatchInfo_5, int32_t nPatchInfo_6, int32_t nPatchInfo_7, int32_t nPatchInfo_8, double dest_0, double dest_1, double dest_2, double dest_3, double origin_0, double origin_1, double rotation, uint8_t tint_0, uint8_t tint_1, uint8_t tint_2, uint8_t tint_3) {
+void scrl_api_DrawTextureNPatch(uint32_t texture, double nPatchInfo_0, double nPatchInfo_1, double nPatchInfo_2, double nPatchInfo_3, int32_t nPatchInfo_4, int32_t nPatchInfo_5, int32_t nPatchInfo_6, int32_t nPatchInfo_7, int32_t nPatchInfo_8, double dstrec_0, double dstrec_1, double dstrec_2, double dstrec_3, double origin_0, double origin_1, double rotation, uint8_t tint_0, uint8_t tint_1, uint8_t tint_2, uint8_t tint_3) {
   Texture c_texture = scrl_resource_get(texture, SCRL_RESOURCE_TEXTURE)->value.texture;
   NPatchInfo c_nPatchInfo = (NPatchInfo){0};
   c_nPatchInfo.source.x = (float)nPatchInfo_0;
@@ -3017,11 +3281,11 @@ void scrl_api_DrawTextureNPatch(uint32_t texture, double nPatchInfo_0, double nP
   c_nPatchInfo.right = (int)nPatchInfo_6;
   c_nPatchInfo.bottom = (int)nPatchInfo_7;
   c_nPatchInfo.layout = (int)nPatchInfo_8;
-  Rectangle c_dest = (Rectangle){0};
-  c_dest.x = (float)dest_0;
-  c_dest.y = (float)dest_1;
-  c_dest.width = (float)dest_2;
-  c_dest.height = (float)dest_3;
+  Rectangle c_dstrec = (Rectangle){0};
+  c_dstrec.x = (float)dstrec_0;
+  c_dstrec.y = (float)dstrec_1;
+  c_dstrec.width = (float)dstrec_2;
+  c_dstrec.height = (float)dstrec_3;
   Vector2 c_origin = (Vector2){0};
   c_origin.x = (float)origin_0;
   c_origin.y = (float)origin_1;
@@ -3030,7 +3294,7 @@ void scrl_api_DrawTextureNPatch(uint32_t texture, double nPatchInfo_0, double nP
   c_tint.g = (unsigned char)tint_1;
   c_tint.b = (unsigned char)tint_2;
   c_tint.a = (unsigned char)tint_3;
-  DrawTextureNPatch(c_texture, c_nPatchInfo, c_dest, c_origin, (float)rotation, c_tint);
+  DrawTextureNPatch(c_texture, c_nPatchInfo, c_dstrec, c_origin, (float)rotation, c_tint);
 }
 uint8_t scrl_api_ColorIsEqual(uint8_t col1_0, uint8_t col1_1, uint8_t col1_2, uint8_t col1_3, uint8_t col2_0, uint8_t col2_1, uint8_t col2_2, uint8_t col2_3) {
   Color c_col1 = (Color){0};
@@ -3756,7 +4020,7 @@ void scrl_api_DrawSphereWires(double centerPos_0, double centerPos_1, double cen
   c_color.a = (unsigned char)color_3;
   DrawSphereWires(c_centerPos, (float)radius, rings, slices, c_color);
 }
-void scrl_api_DrawCylinder(double position_0, double position_1, double position_2, double radiusTop, double radiusBottom, double height, int32_t slices, uint8_t color_0, uint8_t color_1, uint8_t color_2, uint8_t color_3) {
+void scrl_api_DrawCylinder(double position_0, double position_1, double position_2, double radiusTop, double radiusBottom, double height, int32_t sides, uint8_t color_0, uint8_t color_1, uint8_t color_2, uint8_t color_3) {
   Vector3 c_position = (Vector3){0};
   c_position.x = (float)position_0;
   c_position.y = (float)position_1;
@@ -3766,7 +4030,7 @@ void scrl_api_DrawCylinder(double position_0, double position_1, double position
   c_color.g = (unsigned char)color_1;
   c_color.b = (unsigned char)color_2;
   c_color.a = (unsigned char)color_3;
-  DrawCylinder(c_position, (float)radiusTop, (float)radiusBottom, (float)height, slices, c_color);
+  DrawCylinder(c_position, (float)radiusTop, (float)radiusBottom, (float)height, sides, c_color);
 }
 void scrl_api_DrawCylinderEx(double startPos_0, double startPos_1, double startPos_2, double endPos_0, double endPos_1, double endPos_2, double startRadius, double endRadius, int32_t sides, uint8_t color_0, uint8_t color_1, uint8_t color_2, uint8_t color_3) {
   Vector3 c_startPos = (Vector3){0};
@@ -3784,7 +4048,7 @@ void scrl_api_DrawCylinderEx(double startPos_0, double startPos_1, double startP
   c_color.a = (unsigned char)color_3;
   DrawCylinderEx(c_startPos, c_endPos, (float)startRadius, (float)endRadius, sides, c_color);
 }
-void scrl_api_DrawCylinderWires(double position_0, double position_1, double position_2, double radiusTop, double radiusBottom, double height, int32_t slices, uint8_t color_0, uint8_t color_1, uint8_t color_2, uint8_t color_3) {
+void scrl_api_DrawCylinderWires(double position_0, double position_1, double position_2, double radiusTop, double radiusBottom, double height, int32_t sides, uint8_t color_0, uint8_t color_1, uint8_t color_2, uint8_t color_3) {
   Vector3 c_position = (Vector3){0};
   c_position.x = (float)position_0;
   c_position.y = (float)position_1;
@@ -3794,7 +4058,7 @@ void scrl_api_DrawCylinderWires(double position_0, double position_1, double pos
   c_color.g = (unsigned char)color_1;
   c_color.b = (unsigned char)color_2;
   c_color.a = (unsigned char)color_3;
-  DrawCylinderWires(c_position, (float)radiusTop, (float)radiusBottom, (float)height, slices, c_color);
+  DrawCylinderWires(c_position, (float)radiusTop, (float)radiusBottom, (float)height, sides, c_color);
 }
 void scrl_api_DrawCylinderWiresEx(double startPos_0, double startPos_1, double startPos_2, double endPos_0, double endPos_1, double endPos_2, double startRadius, double endRadius, int32_t sides, uint8_t color_0, uint8_t color_1, uint8_t color_2, uint8_t color_3) {
   Vector3 c_startPos = (Vector3){0};
@@ -3812,7 +4076,7 @@ void scrl_api_DrawCylinderWiresEx(double startPos_0, double startPos_1, double s
   c_color.a = (unsigned char)color_3;
   DrawCylinderWiresEx(c_startPos, c_endPos, (float)startRadius, (float)endRadius, sides, c_color);
 }
-void scrl_api_DrawCapsule(double startPos_0, double startPos_1, double startPos_2, double endPos_0, double endPos_1, double endPos_2, double radius, int32_t slices, int32_t rings, uint8_t color_0, uint8_t color_1, uint8_t color_2, uint8_t color_3) {
+void scrl_api_DrawCapsule(double startPos_0, double startPos_1, double startPos_2, double endPos_0, double endPos_1, double endPos_2, double radius, int32_t rings, int32_t slices, uint8_t color_0, uint8_t color_1, uint8_t color_2, uint8_t color_3) {
   Vector3 c_startPos = (Vector3){0};
   c_startPos.x = (float)startPos_0;
   c_startPos.y = (float)startPos_1;
@@ -3826,9 +4090,9 @@ void scrl_api_DrawCapsule(double startPos_0, double startPos_1, double startPos_
   c_color.g = (unsigned char)color_1;
   c_color.b = (unsigned char)color_2;
   c_color.a = (unsigned char)color_3;
-  DrawCapsule(c_startPos, c_endPos, (float)radius, slices, rings, c_color);
+  DrawCapsule(c_startPos, c_endPos, (float)radius, rings, slices, c_color);
 }
-void scrl_api_DrawCapsuleWires(double startPos_0, double startPos_1, double startPos_2, double endPos_0, double endPos_1, double endPos_2, double radius, int32_t slices, int32_t rings, uint8_t color_0, uint8_t color_1, uint8_t color_2, uint8_t color_3) {
+void scrl_api_DrawCapsuleWires(double startPos_0, double startPos_1, double startPos_2, double endPos_0, double endPos_1, double endPos_2, double radius, int32_t rings, int32_t slices, uint8_t color_0, uint8_t color_1, uint8_t color_2, uint8_t color_3) {
   Vector3 c_startPos = (Vector3){0};
   c_startPos.x = (float)startPos_0;
   c_startPos.y = (float)startPos_1;
@@ -3842,7 +4106,7 @@ void scrl_api_DrawCapsuleWires(double startPos_0, double startPos_1, double star
   c_color.g = (unsigned char)color_1;
   c_color.b = (unsigned char)color_2;
   c_color.a = (unsigned char)color_3;
-  DrawCapsuleWires(c_startPos, c_endPos, (float)radius, slices, rings, c_color);
+  DrawCapsuleWires(c_startPos, c_endPos, (float)radius, rings, slices, c_color);
 }
 void scrl_api_DrawPlane(double centerPos_0, double centerPos_1, double centerPos_2, double size_0, double size_1, uint8_t color_0, uint8_t color_1, uint8_t color_2, uint8_t color_3) {
   Vector3 c_centerPos = (Vector3){0};
@@ -4018,7 +4282,7 @@ void scrl_api_DrawBillboard(double camera_0, double camera_1, double camera_2, d
   c_tint.a = (unsigned char)tint_3;
   DrawBillboard(c_camera, c_texture, c_position, (float)scale, c_tint);
 }
-void scrl_api_DrawBillboardRec(double camera_0, double camera_1, double camera_2, double camera_3, double camera_4, double camera_5, double camera_6, double camera_7, double camera_8, double camera_9, int32_t camera_10, uint32_t texture, double source_0, double source_1, double source_2, double source_3, double position_0, double position_1, double position_2, double size_0, double size_1, uint8_t tint_0, uint8_t tint_1, uint8_t tint_2, uint8_t tint_3) {
+void scrl_api_DrawBillboardRec(double camera_0, double camera_1, double camera_2, double camera_3, double camera_4, double camera_5, double camera_6, double camera_7, double camera_8, double camera_9, int32_t camera_10, uint32_t texture, double rec_0, double rec_1, double rec_2, double rec_3, double position_0, double position_1, double position_2, double size_0, double size_1, uint8_t tint_0, uint8_t tint_1, uint8_t tint_2, uint8_t tint_3) {
   Camera3D c_camera = (Camera3D){0};
   c_camera.position.x = (float)camera_0;
   c_camera.position.y = (float)camera_1;
@@ -4032,11 +4296,11 @@ void scrl_api_DrawBillboardRec(double camera_0, double camera_1, double camera_2
   c_camera.fovy = (float)camera_9;
   c_camera.projection = (int)camera_10;
   Texture c_texture = scrl_resource_get(texture, SCRL_RESOURCE_TEXTURE)->value.texture;
-  Rectangle c_source = (Rectangle){0};
-  c_source.x = (float)source_0;
-  c_source.y = (float)source_1;
-  c_source.width = (float)source_2;
-  c_source.height = (float)source_3;
+  Rectangle c_rec = (Rectangle){0};
+  c_rec.x = (float)rec_0;
+  c_rec.y = (float)rec_1;
+  c_rec.width = (float)rec_2;
+  c_rec.height = (float)rec_3;
   Vector3 c_position = (Vector3){0};
   c_position.x = (float)position_0;
   c_position.y = (float)position_1;
@@ -4049,9 +4313,9 @@ void scrl_api_DrawBillboardRec(double camera_0, double camera_1, double camera_2
   c_tint.g = (unsigned char)tint_1;
   c_tint.b = (unsigned char)tint_2;
   c_tint.a = (unsigned char)tint_3;
-  DrawBillboardRec(c_camera, c_texture, c_source, c_position, c_size, c_tint);
+  DrawBillboardRec(c_camera, c_texture, c_rec, c_position, c_size, c_tint);
 }
-void scrl_api_DrawBillboardPro(double camera_0, double camera_1, double camera_2, double camera_3, double camera_4, double camera_5, double camera_6, double camera_7, double camera_8, double camera_9, int32_t camera_10, uint32_t texture, double source_0, double source_1, double source_2, double source_3, double position_0, double position_1, double position_2, double up_0, double up_1, double up_2, double size_0, double size_1, double origin_0, double origin_1, double rotation, uint8_t tint_0, uint8_t tint_1, uint8_t tint_2, uint8_t tint_3) {
+void scrl_api_DrawBillboardPro(double camera_0, double camera_1, double camera_2, double camera_3, double camera_4, double camera_5, double camera_6, double camera_7, double camera_8, double camera_9, int32_t camera_10, uint32_t texture, double rec_0, double rec_1, double rec_2, double rec_3, double position_0, double position_1, double position_2, double up_0, double up_1, double up_2, double size_0, double size_1, double origin_0, double origin_1, double rotation, uint8_t tint_0, uint8_t tint_1, uint8_t tint_2, uint8_t tint_3) {
   Camera3D c_camera = (Camera3D){0};
   c_camera.position.x = (float)camera_0;
   c_camera.position.y = (float)camera_1;
@@ -4065,11 +4329,11 @@ void scrl_api_DrawBillboardPro(double camera_0, double camera_1, double camera_2
   c_camera.fovy = (float)camera_9;
   c_camera.projection = (int)camera_10;
   Texture c_texture = scrl_resource_get(texture, SCRL_RESOURCE_TEXTURE)->value.texture;
-  Rectangle c_source = (Rectangle){0};
-  c_source.x = (float)source_0;
-  c_source.y = (float)source_1;
-  c_source.width = (float)source_2;
-  c_source.height = (float)source_3;
+  Rectangle c_rec = (Rectangle){0};
+  c_rec.x = (float)rec_0;
+  c_rec.y = (float)rec_1;
+  c_rec.width = (float)rec_2;
+  c_rec.height = (float)rec_3;
   Vector3 c_position = (Vector3){0};
   c_position.x = (float)position_0;
   c_position.y = (float)position_1;
@@ -4089,7 +4353,7 @@ void scrl_api_DrawBillboardPro(double camera_0, double camera_1, double camera_2
   c_tint.g = (unsigned char)tint_1;
   c_tint.b = (unsigned char)tint_2;
   c_tint.a = (unsigned char)tint_3;
-  DrawBillboardPro(c_camera, c_texture, c_source, c_position, c_up, c_size, c_origin, (float)rotation, c_tint);
+  DrawBillboardPro(c_camera, c_texture, c_rec, c_position, c_up, c_size, c_origin, (float)rotation, c_tint);
 }
 void scrl_api_UploadMesh(uint32_t mesh, uint8_t dynamic) {
   Mesh *c_mesh = &scrl_resource_get(mesh, SCRL_RESOURCE_MESH)->value.mesh;
@@ -4541,10 +4805,10 @@ uint8_t scrl_api_IsSoundValid(uint32_t sound) {
   uint8_t scrl_result = (uint8_t)(IsSoundValid(c_sound));
   return scrl_result;
 }
-void scrl_api_UpdateSound(uint32_t sound, const uint8_t *data, size_t data_length, int32_t sampleCount) {
+void scrl_api_UpdateSound(uint32_t sound, const uint8_t *data, size_t data_length, int32_t frameCount) {
   Sound c_sound = scrl_resource_get(sound, SCRL_RESOURCE_SOUND)->value.sound;
   (void)data_length;
-  UpdateSound(c_sound, (const void *)data, sampleCount);
+  UpdateSound(c_sound, (const void *)data, frameCount);
 }
 void scrl_api_UnloadWave(uint32_t wave) {
   Wave c_wave = scrl_resource_get(wave, SCRL_RESOURCE_WAVE)->value.wave;

@@ -1550,6 +1550,15 @@
       "returns": "bool"
     },
     {
+      "name": "nativeIsFileHidden",
+      "symbol": "scrl_api_IsFileHidden",
+      "params": [
+        "string",
+        "bool"
+      ],
+      "returns": "bool"
+    },
+    {
       "name": "nativeGetFileLength",
       "symbol": "scrl_api_GetFileLength",
       "params": [
@@ -1754,11 +1763,29 @@
         "string",
         "bool"
       ],
-      "returns": "bool"
+      "returns": "i32"
     },
     {
       "name": "nativeIsPathFile",
       "symbol": "scrl_api_IsPathFile",
+      "params": [
+        "string",
+        "bool"
+      ],
+      "returns": "bool"
+    },
+    {
+      "name": "nativeIsPathDirectory",
+      "symbol": "scrl_api_IsPathDirectory",
+      "params": [
+        "string",
+        "bool"
+      ],
+      "returns": "bool"
+    },
+    {
+      "name": "nativeIsPathAbsolute",
+      "symbol": "scrl_api_IsPathAbsolute",
       "params": [
         "string",
         "bool"
@@ -2591,132 +2618,11 @@
       "returns": "void"
     },
     {
-      "name": "nativeDrawCircle",
-      "symbol": "scrl_api_DrawCircle",
-      "params": [
-        "i32",
-        "i32",
-        "f64",
-        "u8",
-        "u8",
-        "u8",
-        "u8"
-      ],
-      "returns": "void"
-    },
-    {
-      "name": "nativeDrawCircleV",
-      "symbol": "scrl_api_DrawCircleV",
+      "name": "nativeDrawTriangle",
+      "symbol": "scrl_api_DrawTriangle",
       "params": [
         "f64",
         "f64",
-        "f64",
-        "u8",
-        "u8",
-        "u8",
-        "u8"
-      ],
-      "returns": "void"
-    },
-    {
-      "name": "nativeDrawCircleGradient",
-      "symbol": "scrl_api_DrawCircleGradient",
-      "params": [
-        "f64",
-        "f64",
-        "f64",
-        "u8",
-        "u8",
-        "u8",
-        "u8",
-        "u8",
-        "u8",
-        "u8",
-        "u8"
-      ],
-      "returns": "void"
-    },
-    {
-      "name": "nativeDrawCircleSector",
-      "symbol": "scrl_api_DrawCircleSector",
-      "params": [
-        "f64",
-        "f64",
-        "f64",
-        "f64",
-        "f64",
-        "i32",
-        "u8",
-        "u8",
-        "u8",
-        "u8"
-      ],
-      "returns": "void"
-    },
-    {
-      "name": "nativeDrawCircleSectorLines",
-      "symbol": "scrl_api_DrawCircleSectorLines",
-      "params": [
-        "f64",
-        "f64",
-        "f64",
-        "f64",
-        "f64",
-        "i32",
-        "u8",
-        "u8",
-        "u8",
-        "u8"
-      ],
-      "returns": "void"
-    },
-    {
-      "name": "nativeDrawCircleLines",
-      "symbol": "scrl_api_DrawCircleLines",
-      "params": [
-        "i32",
-        "i32",
-        "f64",
-        "u8",
-        "u8",
-        "u8",
-        "u8"
-      ],
-      "returns": "void"
-    },
-    {
-      "name": "nativeDrawCircleLinesV",
-      "symbol": "scrl_api_DrawCircleLinesV",
-      "params": [
-        "f64",
-        "f64",
-        "f64",
-        "u8",
-        "u8",
-        "u8",
-        "u8"
-      ],
-      "returns": "void"
-    },
-    {
-      "name": "nativeDrawEllipse",
-      "symbol": "scrl_api_DrawEllipse",
-      "params": [
-        "i32",
-        "i32",
-        "f64",
-        "f64",
-        "u8",
-        "u8",
-        "u8",
-        "u8"
-      ],
-      "returns": "void"
-    },
-    {
-      "name": "nativeDrawEllipseV",
-      "symbol": "scrl_api_DrawEllipseV",
-      "params": [
         "f64",
         "f64",
         "f64",
@@ -2729,11 +2635,38 @@
       "returns": "void"
     },
     {
-      "name": "nativeDrawEllipseLines",
-      "symbol": "scrl_api_DrawEllipseLines",
+      "name": "nativeDrawTriangleGradient",
+      "symbol": "scrl_api_DrawTriangleGradient",
       "params": [
-        "i32",
-        "i32",
+        "f64",
+        "f64",
+        "f64",
+        "f64",
+        "f64",
+        "f64",
+        "u8",
+        "u8",
+        "u8",
+        "u8",
+        "u8",
+        "u8",
+        "u8",
+        "u8",
+        "u8",
+        "u8",
+        "u8",
+        "u8"
+      ],
+      "returns": "void"
+    },
+    {
+      "name": "nativeDrawTriangleLines",
+      "symbol": "scrl_api_DrawTriangleLines",
+      "params": [
+        "f64",
+        "f64",
+        "f64",
+        "f64",
         "f64",
         "f64",
         "u8",
@@ -2744,9 +2677,12 @@
       "returns": "void"
     },
     {
-      "name": "nativeDrawEllipseLinesV",
-      "symbol": "scrl_api_DrawEllipseLinesV",
+      "name": "nativeDrawTriangleLinesEx",
+      "symbol": "scrl_api_DrawTriangleLinesEx",
       "params": [
+        "f64",
+        "f64",
+        "f64",
         "f64",
         "f64",
         "f64",
@@ -2759,15 +2695,26 @@
       "returns": "void"
     },
     {
-      "name": "nativeDrawRing",
-      "symbol": "scrl_api_DrawRing",
+      "name": "nativeDrawTriangleFan",
+      "symbol": "scrl_api_DrawTriangleFan",
       "params": [
-        "f64",
-        "f64",
-        "f64",
-        "f64",
-        "f64",
-        "f64",
+        {
+          "callback": {
+            "id": "points_read",
+            "params": [
+              "i32",
+              "i32",
+              {
+                "context": "points_read"
+              }
+            ],
+            "returns": "f64",
+            "lifetime": "call"
+          }
+        },
+        {
+          "context": "points_read"
+        },
         "i32",
         "u8",
         "u8",
@@ -2777,15 +2724,26 @@
       "returns": "void"
     },
     {
-      "name": "nativeDrawRingLines",
-      "symbol": "scrl_api_DrawRingLines",
+      "name": "nativeDrawTriangleStrip",
+      "symbol": "scrl_api_DrawTriangleStrip",
       "params": [
-        "f64",
-        "f64",
-        "f64",
-        "f64",
-        "f64",
-        "f64",
+        {
+          "callback": {
+            "id": "points_read",
+            "params": [
+              "i32",
+              "i32",
+              {
+                "context": "points_read"
+              }
+            ],
+            "returns": "f64",
+            "lifetime": "call"
+          }
+        },
+        {
+          "context": "points_read"
+        },
         "i32",
         "u8",
         "u8",
@@ -3006,98 +2964,6 @@
       "returns": "void"
     },
     {
-      "name": "nativeDrawTriangle",
-      "symbol": "scrl_api_DrawTriangle",
-      "params": [
-        "f64",
-        "f64",
-        "f64",
-        "f64",
-        "f64",
-        "f64",
-        "u8",
-        "u8",
-        "u8",
-        "u8"
-      ],
-      "returns": "void"
-    },
-    {
-      "name": "nativeDrawTriangleLines",
-      "symbol": "scrl_api_DrawTriangleLines",
-      "params": [
-        "f64",
-        "f64",
-        "f64",
-        "f64",
-        "f64",
-        "f64",
-        "u8",
-        "u8",
-        "u8",
-        "u8"
-      ],
-      "returns": "void"
-    },
-    {
-      "name": "nativeDrawTriangleFan",
-      "symbol": "scrl_api_DrawTriangleFan",
-      "params": [
-        {
-          "callback": {
-            "id": "points_read",
-            "params": [
-              "i32",
-              "i32",
-              {
-                "context": "points_read"
-              }
-            ],
-            "returns": "f64",
-            "lifetime": "call"
-          }
-        },
-        {
-          "context": "points_read"
-        },
-        "i32",
-        "u8",
-        "u8",
-        "u8",
-        "u8"
-      ],
-      "returns": "void"
-    },
-    {
-      "name": "nativeDrawTriangleStrip",
-      "symbol": "scrl_api_DrawTriangleStrip",
-      "params": [
-        {
-          "callback": {
-            "id": "points_read",
-            "params": [
-              "i32",
-              "i32",
-              {
-                "context": "points_read"
-              }
-            ],
-            "returns": "f64",
-            "lifetime": "call"
-          }
-        },
-        {
-          "context": "points_read"
-        },
-        "i32",
-        "u8",
-        "u8",
-        "u8",
-        "u8"
-      ],
-      "returns": "void"
-    },
-    {
       "name": "nativeDrawPoly",
       "symbol": "scrl_api_DrawPoly",
       "params": [
@@ -3138,6 +3004,278 @@
         "i32",
         "f64",
         "f64",
+        "f64",
+        "u8",
+        "u8",
+        "u8",
+        "u8"
+      ],
+      "returns": "void"
+    },
+    {
+      "name": "nativeDrawCircle",
+      "symbol": "scrl_api_DrawCircle",
+      "params": [
+        "i32",
+        "i32",
+        "f64",
+        "u8",
+        "u8",
+        "u8",
+        "u8"
+      ],
+      "returns": "void"
+    },
+    {
+      "name": "nativeDrawCircleV",
+      "symbol": "scrl_api_DrawCircleV",
+      "params": [
+        "f64",
+        "f64",
+        "f64",
+        "u8",
+        "u8",
+        "u8",
+        "u8"
+      ],
+      "returns": "void"
+    },
+    {
+      "name": "nativeDrawCircleGradient",
+      "symbol": "scrl_api_DrawCircleGradient",
+      "params": [
+        "f64",
+        "f64",
+        "f64",
+        "u8",
+        "u8",
+        "u8",
+        "u8",
+        "u8",
+        "u8",
+        "u8",
+        "u8"
+      ],
+      "returns": "void"
+    },
+    {
+      "name": "nativeDrawCircleSector",
+      "symbol": "scrl_api_DrawCircleSector",
+      "params": [
+        "f64",
+        "f64",
+        "f64",
+        "f64",
+        "f64",
+        "i32",
+        "u8",
+        "u8",
+        "u8",
+        "u8"
+      ],
+      "returns": "void"
+    },
+    {
+      "name": "nativeDrawCircleSectorLines",
+      "symbol": "scrl_api_DrawCircleSectorLines",
+      "params": [
+        "f64",
+        "f64",
+        "f64",
+        "f64",
+        "f64",
+        "i32",
+        "u8",
+        "u8",
+        "u8",
+        "u8"
+      ],
+      "returns": "void"
+    },
+    {
+      "name": "nativeDrawCircleSectorLinesEx",
+      "symbol": "scrl_api_DrawCircleSectorLinesEx",
+      "params": [
+        "f64",
+        "f64",
+        "f64",
+        "f64",
+        "f64",
+        "i32",
+        "f64",
+        "u8",
+        "u8",
+        "u8",
+        "u8"
+      ],
+      "returns": "void"
+    },
+    {
+      "name": "nativeDrawCircleLines",
+      "symbol": "scrl_api_DrawCircleLines",
+      "params": [
+        "i32",
+        "i32",
+        "f64",
+        "u8",
+        "u8",
+        "u8",
+        "u8"
+      ],
+      "returns": "void"
+    },
+    {
+      "name": "nativeDrawCircleLinesV",
+      "symbol": "scrl_api_DrawCircleLinesV",
+      "params": [
+        "f64",
+        "f64",
+        "f64",
+        "u8",
+        "u8",
+        "u8",
+        "u8"
+      ],
+      "returns": "void"
+    },
+    {
+      "name": "nativeDrawCircleLinesEx",
+      "symbol": "scrl_api_DrawCircleLinesEx",
+      "params": [
+        "f64",
+        "f64",
+        "f64",
+        "f64",
+        "u8",
+        "u8",
+        "u8",
+        "u8"
+      ],
+      "returns": "void"
+    },
+    {
+      "name": "nativeDrawEllipse",
+      "symbol": "scrl_api_DrawEllipse",
+      "params": [
+        "i32",
+        "i32",
+        "f64",
+        "f64",
+        "u8",
+        "u8",
+        "u8",
+        "u8"
+      ],
+      "returns": "void"
+    },
+    {
+      "name": "nativeDrawEllipseV",
+      "symbol": "scrl_api_DrawEllipseV",
+      "params": [
+        "f64",
+        "f64",
+        "f64",
+        "f64",
+        "u8",
+        "u8",
+        "u8",
+        "u8"
+      ],
+      "returns": "void"
+    },
+    {
+      "name": "nativeDrawEllipseLines",
+      "symbol": "scrl_api_DrawEllipseLines",
+      "params": [
+        "i32",
+        "i32",
+        "f64",
+        "f64",
+        "u8",
+        "u8",
+        "u8",
+        "u8"
+      ],
+      "returns": "void"
+    },
+    {
+      "name": "nativeDrawEllipseLinesV",
+      "symbol": "scrl_api_DrawEllipseLinesV",
+      "params": [
+        "f64",
+        "f64",
+        "f64",
+        "f64",
+        "u8",
+        "u8",
+        "u8",
+        "u8"
+      ],
+      "returns": "void"
+    },
+    {
+      "name": "nativeDrawEllipseLinesEx",
+      "symbol": "scrl_api_DrawEllipseLinesEx",
+      "params": [
+        "f64",
+        "f64",
+        "f64",
+        "f64",
+        "f64",
+        "u8",
+        "u8",
+        "u8",
+        "u8"
+      ],
+      "returns": "void"
+    },
+    {
+      "name": "nativeDrawRing",
+      "symbol": "scrl_api_DrawRing",
+      "params": [
+        "f64",
+        "f64",
+        "f64",
+        "f64",
+        "f64",
+        "f64",
+        "i32",
+        "u8",
+        "u8",
+        "u8",
+        "u8"
+      ],
+      "returns": "void"
+    },
+    {
+      "name": "nativeDrawRingLines",
+      "symbol": "scrl_api_DrawRingLines",
+      "params": [
+        "f64",
+        "f64",
+        "f64",
+        "f64",
+        "f64",
+        "f64",
+        "i32",
+        "u8",
+        "u8",
+        "u8",
+        "u8"
+      ],
+      "returns": "void"
+    },
+    {
+      "name": "nativeDrawRingLinesEx",
+      "symbol": "scrl_api_DrawRingLinesEx",
+      "params": [
+        "f64",
+        "f64",
+        "f64",
+        "f64",
+        "f64",
+        "f64",
+        "i32",
         "f64",
         "u8",
         "u8",
@@ -3486,8 +3624,8 @@
       "returns": "void"
     },
     {
-      "name": "nativeGetSplinePointBezierQuad",
-      "symbol": "scrl_api_GetSplinePointBezierQuad",
+      "name": "nativeGetSplinePointBezierQuadratic",
+      "symbol": "scrl_api_GetSplinePointBezierQuadratic",
       "params": [
         "f64",
         "f64",
@@ -3498,12 +3636,12 @@
         "f64",
         {
           "callback": {
-            "id": "getSplinePointBezierQuadResult",
+            "id": "getSplinePointBezierQuadraticResult",
             "params": [
               "f64",
               "f64",
               {
-                "context": "getSplinePointBezierQuadResult"
+                "context": "getSplinePointBezierQuadraticResult"
               }
             ],
             "returns": "void",
@@ -3511,7 +3649,7 @@
           }
         },
         {
-          "context": "getSplinePointBezierQuadResult"
+          "context": "getSplinePointBezierQuadraticResult"
         }
       ],
       "returns": "void"
@@ -4228,7 +4366,7 @@
       "symbol": "scrl_api_ImageColorContrast",
       "params": [
         "u32",
-        "f64"
+        "i32"
       ],
       "returns": "void"
     },
@@ -4404,122 +4542,27 @@
       "returns": "void"
     },
     {
-      "name": "nativeImageDrawCircle",
-      "symbol": "scrl_api_ImageDrawCircle",
+      "name": "nativeImageDrawLineStrip",
+      "symbol": "scrl_api_ImageDrawLineStrip",
       "params": [
         "u32",
-        "i32",
-        "i32",
-        "i32",
-        "u8",
-        "u8",
-        "u8",
-        "u8"
-      ],
-      "returns": "void"
-    },
-    {
-      "name": "nativeImageDrawCircleV",
-      "symbol": "scrl_api_ImageDrawCircleV",
-      "params": [
-        "u32",
-        "f64",
-        "f64",
-        "i32",
-        "u8",
-        "u8",
-        "u8",
-        "u8"
-      ],
-      "returns": "void"
-    },
-    {
-      "name": "nativeImageDrawCircleLines",
-      "symbol": "scrl_api_ImageDrawCircleLines",
-      "params": [
-        "u32",
-        "i32",
-        "i32",
-        "i32",
-        "u8",
-        "u8",
-        "u8",
-        "u8"
-      ],
-      "returns": "void"
-    },
-    {
-      "name": "nativeImageDrawCircleLinesV",
-      "symbol": "scrl_api_ImageDrawCircleLinesV",
-      "params": [
-        "u32",
-        "f64",
-        "f64",
-        "i32",
-        "u8",
-        "u8",
-        "u8",
-        "u8"
-      ],
-      "returns": "void"
-    },
-    {
-      "name": "nativeImageDrawRectangle",
-      "symbol": "scrl_api_ImageDrawRectangle",
-      "params": [
-        "u32",
-        "i32",
-        "i32",
-        "i32",
-        "i32",
-        "u8",
-        "u8",
-        "u8",
-        "u8"
-      ],
-      "returns": "void"
-    },
-    {
-      "name": "nativeImageDrawRectangleV",
-      "symbol": "scrl_api_ImageDrawRectangleV",
-      "params": [
-        "u32",
-        "f64",
-        "f64",
-        "f64",
-        "f64",
-        "u8",
-        "u8",
-        "u8",
-        "u8"
-      ],
-      "returns": "void"
-    },
-    {
-      "name": "nativeImageDrawRectangleRec",
-      "symbol": "scrl_api_ImageDrawRectangleRec",
-      "params": [
-        "u32",
-        "f64",
-        "f64",
-        "f64",
-        "f64",
-        "u8",
-        "u8",
-        "u8",
-        "u8"
-      ],
-      "returns": "void"
-    },
-    {
-      "name": "nativeImageDrawRectangleLines",
-      "symbol": "scrl_api_ImageDrawRectangleLines",
-      "params": [
-        "u32",
-        "f64",
-        "f64",
-        "f64",
-        "f64",
+        {
+          "callback": {
+            "id": "points_read",
+            "params": [
+              "i32",
+              "i32",
+              {
+                "context": "points_read"
+              }
+            ],
+            "returns": "f64",
+            "lifetime": "call"
+          }
+        },
+        {
+          "context": "points_read"
+        },
         "i32",
         "u8",
         "u8",
@@ -4547,8 +4590,8 @@
       "returns": "void"
     },
     {
-      "name": "nativeImageDrawTriangleEx",
-      "symbol": "scrl_api_ImageDrawTriangleEx",
+      "name": "nativeImageDrawTriangleGradient",
+      "symbol": "scrl_api_ImageDrawTriangleGradient",
       "params": [
         "u32",
         "f64",
@@ -4651,11 +4694,272 @@
       "returns": "void"
     },
     {
-      "name": "nativeImageDraw",
-      "symbol": "scrl_api_ImageDraw",
+      "name": "nativeImageDrawRectangle",
+      "symbol": "scrl_api_ImageDrawRectangle",
+      "params": [
+        "u32",
+        "i32",
+        "i32",
+        "i32",
+        "i32",
+        "u8",
+        "u8",
+        "u8",
+        "u8"
+      ],
+      "returns": "void"
+    },
+    {
+      "name": "nativeImageDrawRectangleV",
+      "symbol": "scrl_api_ImageDrawRectangleV",
+      "params": [
+        "u32",
+        "f64",
+        "f64",
+        "f64",
+        "f64",
+        "u8",
+        "u8",
+        "u8",
+        "u8"
+      ],
+      "returns": "void"
+    },
+    {
+      "name": "nativeImageDrawRectangleRec",
+      "symbol": "scrl_api_ImageDrawRectangleRec",
+      "params": [
+        "u32",
+        "f64",
+        "f64",
+        "f64",
+        "f64",
+        "u8",
+        "u8",
+        "u8",
+        "u8"
+      ],
+      "returns": "void"
+    },
+    {
+      "name": "nativeImageDrawRectanglePro",
+      "symbol": "scrl_api_ImageDrawRectanglePro",
+      "params": [
+        "u32",
+        "f64",
+        "f64",
+        "f64",
+        "f64",
+        "f64",
+        "f64",
+        "f64",
+        "u8",
+        "u8",
+        "u8",
+        "u8"
+      ],
+      "returns": "void"
+    },
+    {
+      "name": "nativeImageDrawRectangleLines",
+      "symbol": "scrl_api_ImageDrawRectangleLines",
+      "params": [
+        "u32",
+        "i32",
+        "i32",
+        "i32",
+        "i32",
+        "u8",
+        "u8",
+        "u8",
+        "u8"
+      ],
+      "returns": "void"
+    },
+    {
+      "name": "nativeImageDrawRectangleLinesEx",
+      "symbol": "scrl_api_ImageDrawRectangleLinesEx",
+      "params": [
+        "u32",
+        "f64",
+        "f64",
+        "f64",
+        "f64",
+        "i32",
+        "u8",
+        "u8",
+        "u8",
+        "u8"
+      ],
+      "returns": "void"
+    },
+    {
+      "name": "nativeImageDrawRectangleGradientEx",
+      "symbol": "scrl_api_ImageDrawRectangleGradientEx",
+      "params": [
+        "u32",
+        "f64",
+        "f64",
+        "f64",
+        "f64",
+        "u8",
+        "u8",
+        "u8",
+        "u8",
+        "u8",
+        "u8",
+        "u8",
+        "u8",
+        "u8",
+        "u8",
+        "u8",
+        "u8",
+        "u8",
+        "u8",
+        "u8",
+        "u8"
+      ],
+      "returns": "void"
+    },
+    {
+      "name": "nativeImageDrawCircle",
+      "symbol": "scrl_api_ImageDrawCircle",
+      "params": [
+        "u32",
+        "i32",
+        "i32",
+        "i32",
+        "u8",
+        "u8",
+        "u8",
+        "u8"
+      ],
+      "returns": "void"
+    },
+    {
+      "name": "nativeImageDrawCircleV",
+      "symbol": "scrl_api_ImageDrawCircleV",
+      "params": [
+        "u32",
+        "f64",
+        "f64",
+        "i32",
+        "u8",
+        "u8",
+        "u8",
+        "u8"
+      ],
+      "returns": "void"
+    },
+    {
+      "name": "nativeImageDrawCircleLines",
+      "symbol": "scrl_api_ImageDrawCircleLines",
+      "params": [
+        "u32",
+        "i32",
+        "i32",
+        "i32",
+        "u8",
+        "u8",
+        "u8",
+        "u8"
+      ],
+      "returns": "void"
+    },
+    {
+      "name": "nativeImageDrawCircleLinesV",
+      "symbol": "scrl_api_ImageDrawCircleLinesV",
+      "params": [
+        "u32",
+        "f64",
+        "f64",
+        "i32",
+        "u8",
+        "u8",
+        "u8",
+        "u8"
+      ],
+      "returns": "void"
+    },
+    {
+      "name": "nativeImageDrawCircleGradient",
+      "symbol": "scrl_api_ImageDrawCircleGradient",
+      "params": [
+        "u32",
+        "f64",
+        "f64",
+        "f64",
+        "u8",
+        "u8",
+        "u8",
+        "u8",
+        "u8",
+        "u8",
+        "u8",
+        "u8"
+      ],
+      "returns": "void"
+    },
+    {
+      "name": "nativeImageDrawImage",
+      "symbol": "scrl_api_ImageDrawImage",
       "params": [
         "u32",
         "u32",
+        "i32",
+        "i32",
+        "u8",
+        "u8",
+        "u8",
+        "u8"
+      ],
+      "returns": "void"
+    },
+    {
+      "name": "nativeImageDrawImageEx",
+      "symbol": "scrl_api_ImageDrawImageEx",
+      "params": [
+        "u32",
+        "u32",
+        "f64",
+        "f64",
+        "f64",
+        "f64",
+        "u8",
+        "u8",
+        "u8",
+        "u8"
+      ],
+      "returns": "void"
+    },
+    {
+      "name": "nativeImageDrawImageRec",
+      "symbol": "scrl_api_ImageDrawImageRec",
+      "params": [
+        "u32",
+        "u32",
+        "f64",
+        "f64",
+        "f64",
+        "f64",
+        "f64",
+        "f64",
+        "u8",
+        "u8",
+        "u8",
+        "u8"
+      ],
+      "returns": "void"
+    },
+    {
+      "name": "nativeImageDrawImagePro",
+      "symbol": "scrl_api_ImageDrawImagePro",
+      "params": [
+        "u32",
+        "u32",
+        "f64",
+        "f64",
+        "f64",
         "f64",
         "f64",
         "f64",
@@ -4708,6 +5012,28 @@
       "returns": "void"
     },
     {
+      "name": "nativeImageDrawTextPro",
+      "symbol": "scrl_api_ImageDrawTextPro",
+      "params": [
+        "u32",
+        "u32",
+        "string",
+        "bool",
+        "f64",
+        "f64",
+        "f64",
+        "f64",
+        "f64",
+        "f64",
+        "f64",
+        "u8",
+        "u8",
+        "u8",
+        "u8"
+      ],
+      "returns": "void"
+    },
+    {
       "name": "nativeLoadTexture",
       "symbol": "scrl_api_LoadTexture",
       "params": [
@@ -4737,6 +5063,16 @@
       "name": "nativeLoadRenderTexture",
       "symbol": "scrl_api_LoadRenderTexture",
       "params": [
+        "i32",
+        "i32"
+      ],
+      "returns": "u32"
+    },
+    {
+      "name": "nativeLoadRenderTextureEx",
+      "symbol": "scrl_api_LoadRenderTextureEx",
+      "params": [
+        "i32",
         "i32",
         "i32"
       ],

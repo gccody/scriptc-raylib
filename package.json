@@ -42,6 +42,7 @@
     "scripts/build-native.mjs",
     "scripts/cli.mjs",
     "scripts/package-entry.mjs",
+    "scripts/scriptc-command.mjs",
     "templates/starter/**/*",
     "src/raylib.ts",
     "src/generated/**/*.ts",
@@ -70,10 +71,10 @@
     "prepack": "npm run generate && npm run typecheck && npm run build:package"
   },
   "dependencies": {
-    "scriptc": "0.0.35",
+    "scriptc": "0.4.16",
     "typescript": "5.9.3"
   },
   "devDependencies": {
-    "@raylib/api": "6.0.1"
+    "@raylib/api": "6.2.0"
   }
 }

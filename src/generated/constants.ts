@@ -1,4 +1,4 @@
-// Generated raylib 6.0 constants.
+// Generated raylib 6.2 constants.
 import type { Color } from "./types";
 export type ConfigFlags = number;
 export const FLAG_VSYNC_HINT: ConfigFlags = 64;
@@ -327,9 +327,9 @@ export const NPATCH_NINE_PATCH: NPatchLayout = 0;
 export const NPATCH_THREE_PATCH_VERTICAL: NPatchLayout = 1;
 export const NPATCH_THREE_PATCH_HORIZONTAL: NPatchLayout = 2;
 export const RAYLIB_VERSION_MAJOR = 6;
-export const RAYLIB_VERSION_MINOR = 0;
+export const RAYLIB_VERSION_MINOR = 2;
 export const RAYLIB_VERSION_PATCH = 0;
-export const RAYLIB_VERSION = "6.0";
+export const RAYLIB_VERSION = "6.2";
 export const PI = 3.141592653589793;
 export const LIGHTGRAY: Color = { r: 200, g: 200, b: 200, a: 255 };
 export const GRAY: Color = { r: 130, g: 130, b: 130, a: 255 };

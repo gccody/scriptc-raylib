@@ -44,7 +44,7 @@ jobs:
       - run: npm test
       - run: npm run build
       - name: Check static scriptc coverage
-        run: node node_modules/scriptc/dist/bootstrap.js coverage src/main.ts --ffi ffi.json
+        run: npx --no-install scriptc coverage src/main.ts --ffi ffi.json
       - uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.artifact }}

@@ -15,36 +15,37 @@ import { fileURLToPath } from "node:url";
 import { spawnSync } from "node:child_process";
 import { createRequire } from "node:module";
 import { preparePackageEntry } from "./package-entry.mjs";
+import { resolveScriptc } from "./scriptc-command.mjs";
 
-const RAYLIB_VERSION = "6.0";
+const RAYLIB_VERSION = "6.2";
 const RELEASE_BASE = `https://github.com/raysan5/raylib/releases/download/${RAYLIB_VERSION}`;
 
 const RELEASES = {
   "macos-universal": {
-    archive: "raylib-6.0_macos.tar.gz",
-    sha256: "6ae5947fbd36aee4c280e3a2b3e1893316c433e292bda6e94e0f2b037498ad70",
-    root: "raylib-6.0_macos",
+    archive: "raylib-6.2_macos.tar.gz",
+    sha256: "100437734a44d56ed9d2a1c4b249dbfc6d6cc3477a45e306f9f56fe5f1e2b4ef",
+    root: "raylib-6.2_macos",
     linkLibrary: "libraylib.dylib",
-    runtimeLibrary: "libraylib.600.dylib",
+    runtimeLibrary: "libraylib.620.dylib",
   },
   "linux-x64": {
-    archive: "raylib-6.0_linux_amd64.tar.gz",
-    sha256: "b64ba618a19e7da9e9c0e09bb398ecfd477a77d2d7231901bafc8739d27c08d2",
-    root: "raylib-6.0_linux_amd64",
+    archive: "raylib-6.2_linux_amd64.tar.gz",
+    sha256: "586bbc32f3596d439382b1c5dbc6c1c573eb7e1d00fe92be7d4deb116883720d",
+    root: "raylib-6.2_linux_amd64",
     linkLibrary: "libraylib.so",
-    runtimeLibrary: "libraylib.so.600",
+    runtimeLibrary: "libraylib.so.620",
   },
   "linux-arm64": {
-    archive: "raylib-6.0_linux_arm64.tar.gz",
-    sha256: "d39ca0b36fe865b41b058a5646576e6b98b4875352502b41ed303f2c38a39ec9",
-    root: "raylib-6.0_linux_arm64",
+    archive: "raylib-6.2_linux_arm64.tar.gz",
+    sha256: "281f3456c9e11c090442f5c1ca923c2c272c8fe53e6693fcd22f07c52f76da5a",
+    root: "raylib-6.2_linux_arm64",
     linkLibrary: "libraylib.so",
-    runtimeLibrary: "libraylib.so.600",
+    runtimeLibrary: "libraylib.so.620",
   },
   "windows-x64": {
-    archive: "raylib-6.0_win64_mingw-w64.zip",
-    sha256: "69688e025812c8132634c609c30938eda4a3fa14d63c4031108873a4d797e2d3",
-    root: "raylib-6.0_win64_mingw-w64",
+    archive: "raylib-6.2_win64_mingw-w64.zip",
+    sha256: "48ba378d100fe7e13fc2c35d708764b855b815596f3b0a31746e37259283961f",
+    root: "raylib-6.2_win64_mingw-w64",
     linkLibrary: "libraylibdll.a",
     runtimeLibrary: "raylib.dll",
   },
@@ -181,15 +182,42 @@ async function ensureRaylib(target) {
   }
 
   if (existsSync(extractedRoot)) rmSync(extractedRoot, { recursive: true });
-  const tarArgs = release.archive.endsWith(".zip")
-    ? ["-xf", archivePath, "-C", vendorDir]
-    : ["-xzf", archivePath, "-C", vendorDir];
-  run("tar", tarArgs);
+  if (!release.archive.endsWith(".zip")) {
+    run("tar", ["-xzf", archivePath, "-C", vendorDir]);
+  } else if (platform() === "linux") {
+    // GNU tar cannot read zip archives; Windows and macOS ship bsdtar, which can.
+    if (!commandExists("unzip")) fail("unzip was not found. Install unzip to extract the Windows raylib archive.");
+    run("unzip", ["-q", "-o", archivePath, "-d", vendorDir]);
+  } else {
+    run("tar", ["-xf", archivePath, "-C", vendorDir]);
+  }
 
   if (!existsSync(header) || !existsSync(library) || !existsSync(runtime)) {
     fail(`the verified ${release.archive} archive did not contain the expected raylib files.`);
   }
   return { release, extractedRoot, header, library, runtime };
+}
+
+// scriptc only bundles the runtime pack for the host it runs on; any other
+// target needs @scriptc/runtime-<target> at the exact scriptc version.
+const RUNTIME_PACKS = {
+  "windows-x64": "@scriptc/runtime-win32-x64-msvc",
+  "linux-x64": "@scriptc/runtime-linux-x64-gnu",
+  "linux-arm64": "@scriptc/runtime-linux-arm64-gnu",
+};
+
+function ensureRuntimePack(target) {
+  if (process.env.SCRIPTC_RUNTIME_PACK || target === hostTarget()) return;
+  const pack = RUNTIME_PACKS[target];
+  for (const base of [callerDir, packageDir]) {
+    try {
+      createRequire(join(base, "package.json")).resolve(`${pack}/runtime-pack.json`);
+      return;
+    } catch {
+      // Try the next resolution base.
+    }
+  }
+  fail(`building ${target} on this host needs scriptc's runtime pack for that target. Run: npm install --save-dev ${pack}@${scriptc.version}`);
 }
 
 function compilerFor(target) {
@@ -206,12 +234,13 @@ function compilerFor(target) {
     };
     const triple = triples[target];
     if (!triple) fail(`cross-compiling ${target} is not supported from this host.`);
+    ensureRuntimePack(target);
     return {
       cc: "zig",
       ccPrefix: ["cc", "-target", triple],
       ar: "zig",
       arPrefix: ["ar"],
-      scriptcEnvironment: { SCRIPTC_CC: "zigcc", SCRIPTC_TARGET: triple },
+      scriptcEnvironment: { SCRIPTC_TARGET: triple },
     };
   }
 
@@ -234,8 +263,8 @@ function patchAndBundleRuntime(target, runtimeDir, executable, raylibRoot, rayli
     }
     run("install_name_tool", [
       "-change",
-      "@rpath/libraylib.600.dylib",
-      "@executable_path/libraylib.600.dylib",
+      "@rpath/libraylib.620.dylib",
+      "@executable_path/libraylib.620.dylib",
       executable,
     ]);
   } else if (target.startsWith("linux-") && commandWorks("patchelf", ["--version"])) {
@@ -253,17 +282,13 @@ function bundleProjectAssets(runtimeDir) {
 }
 
 const { optimization, target, entry, outputName, outputPath, runAfterBuild } = parseArguments();
+const scriptc = resolveScriptc();
+if (scriptc.error) fail(scriptc.error);
 const raylib = await ensureRaylib(target);
 const compiler = compilerFor(target);
 const targetIsWindows = target === "windows-x64";
 const targetBuildDir = join(buildDir, target);
 
-let scriptcBootstrap;
-try {
-  scriptcBootstrap = require.resolve("scriptc/dist/bootstrap.js");
-} catch {
-  fail("scriptc was not found. Install this package normally, or add scriptc 0.0.35 to the application.");
-}
 
 mkdirSync(targetBuildDir, { recursive: true });
 if (packageWorkspace) {
@@ -331,18 +356,17 @@ const compileEntry = packageWorkspace
       stagingDir: join(targetBuildDir, ".scriptc-raylib-source"),
     });
 const scriptcArguments = [
-  scriptcBootstrap,
   "build",
   compileEntry,
   "--ffi",
   generatedManifestPath,
   "--optimization",
   optimization,
-  "--no-keep-c",
+  "--no-keep-llvm",
   "-o",
   executable,
 ];
-run(process.execPath, scriptcArguments, { env: scriptcEnvironment });
+run(scriptc.executable, scriptcArguments, { env: scriptcEnvironment });
 
 const runtimeDir = dirname(executable);
 patchAndBundleRuntime(target, runtimeDir, executable, raylib.extractedRoot, raylib.runtime);

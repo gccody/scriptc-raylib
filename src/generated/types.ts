@@ -1,4 +1,4 @@
-// Generated from @raylib/api 6.0.1. Do not edit by hand.
+// Generated from @raylib/api 6.2.0. Do not edit by hand.
 export type ByteData = Uint8Array;
 export interface Vector2 {
   x: number;

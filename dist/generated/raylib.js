@@ -1,5 +1,5 @@
-// Generated from the official raylib 6.0 API metadata.
-import { nativeInitWindow, nativeCloseWindow, nativeWindowShouldClose, nativeIsWindowReady, nativeIsWindowFullscreen, nativeIsWindowHidden, nativeIsWindowMinimized, nativeIsWindowMaximized, nativeIsWindowFocused, nativeIsWindowResized, nativeIsWindowState, nativeSetWindowState, nativeClearWindowState, nativeToggleFullscreen, nativeToggleBorderlessWindowed, nativeMaximizeWindow, nativeMinimizeWindow, nativeRestoreWindow, nativeSetWindowIcon, nativeSetWindowTitle, nativeSetWindowPosition, nativeSetWindowMonitor, nativeSetWindowMinSize, nativeSetWindowMaxSize, nativeSetWindowSize, nativeSetWindowOpacity, nativeSetWindowFocused, nativeGetScreenWidth, nativeGetScreenHeight, nativeGetRenderWidth, nativeGetRenderHeight, nativeGetMonitorCount, nativeGetCurrentMonitor, nativeGetMonitorPosition, nativeGetMonitorWidth, nativeGetMonitorHeight, nativeGetMonitorPhysicalWidth, nativeGetMonitorPhysicalHeight, nativeGetMonitorRefreshRate, nativeGetWindowPosition, nativeGetWindowScaleDPI, nativeGetMonitorName, nativeSetClipboardText, nativeGetClipboardText, nativeGetClipboardImage, nativeEnableEventWaiting, nativeDisableEventWaiting, nativeShowCursor, nativeHideCursor, nativeIsCursorHidden, nativeEnableCursor, nativeDisableCursor, nativeIsCursorOnScreen, nativeClearBackground, nativeBeginDrawing, nativeEndDrawing, nativeBeginMode2D, nativeEndMode2D, nativeBeginMode3D, nativeEndMode3D, nativeBeginTextureMode, nativeEndTextureMode, nativeBeginShaderMode, nativeEndShaderMode, nativeBeginBlendMode, nativeEndBlendMode, nativeBeginScissorMode, nativeEndScissorMode, nativeBeginVrStereoMode, nativeEndVrStereoMode, nativeLoadVrStereoConfig, nativeUnloadVrStereoConfig, nativeLoadShader, nativeLoadShaderFromMemory, nativeIsShaderValid, nativeGetShaderLocation, nativeGetShaderLocationAttrib, nativeSetShaderValue, nativeSetShaderValueV, nativeSetShaderValueMatrix, nativeSetShaderValueTexture, nativeUnloadShader, nativeGetScreenToWorldRay, nativeGetScreenToWorldRayEx, nativeGetWorldToScreen, nativeGetWorldToScreenEx, nativeGetWorldToScreen2D, nativeGetScreenToWorld2D, nativeGetCameraMatrix, nativeGetCameraMatrix2D, nativeSetTargetFPS, nativeGetFrameTime, nativeGetTime, nativeGetFPS, nativeSwapScreenBuffer, nativePollInputEvents, nativeWaitTime, nativeSetRandomSeed, nativeGetRandomValue, nativeTakeScreenshot, nativeSetConfigFlags, nativeOpenURL, nativeSetTraceLogLevel, nativeSaveFileData, nativeExportDataAsCode, nativeLoadFileText, nativeSaveFileText, nativeFileRename, nativeFileRemove, nativeFileCopy, nativeFileMove, nativeFileTextReplace, nativeFileTextFindIndex, nativeFileExists, nativeDirectoryExists, nativeIsFileExtension, nativeGetFileLength, nativeGetFileModTime, nativeGetFileExtension, nativeGetFileName, nativeGetFileNameWithoutExt, nativeGetDirectoryPath, nativeGetPrevDirectoryPath, nativeGetWorkingDirectory, nativeGetApplicationDirectory, nativeMakeDirectory, nativeChangeDirectory, nativeIsPathFile, nativeIsFileNameValid, nativeLoadDirectoryFiles, nativeLoadDirectoryFilesEx, nativeUnloadDirectoryFiles, nativeIsFileDropped, nativeLoadDroppedFiles, nativeUnloadDroppedFiles, nativeGetDirectoryFileCount, nativeGetDirectoryFileCountEx, nativeComputeCRC32, nativeLoadAutomationEventList, nativeUnloadAutomationEventList, nativeExportAutomationEventList, nativeSetAutomationEventList, nativeSetAutomationEventBaseFrame, nativeStartAutomationEventRecording, nativeStopAutomationEventRecording, nativePlayAutomationEvent, nativeIsKeyPressed, nativeIsKeyPressedRepeat, nativeIsKeyDown, nativeIsKeyReleased, nativeIsKeyUp, nativeGetKeyPressed, nativeGetCharPressed, nativeGetKeyName, nativeSetExitKey, nativeIsGamepadAvailable, nativeGetGamepadName, nativeIsGamepadButtonPressed, nativeIsGamepadButtonDown, nativeIsGamepadButtonReleased, nativeIsGamepadButtonUp, nativeGetGamepadButtonPressed, nativeGetGamepadAxisCount, nativeGetGamepadAxisMovement, nativeSetGamepadMappings, nativeSetGamepadVibration, nativeIsMouseButtonPressed, nativeIsMouseButtonDown, nativeIsMouseButtonReleased, nativeIsMouseButtonUp, nativeGetMouseX, nativeGetMouseY, nativeGetMousePosition, nativeGetMouseDelta, nativeSetMousePosition, nativeSetMouseOffset, nativeSetMouseScale, nativeGetMouseWheelMove, nativeGetMouseWheelMoveV, nativeSetMouseCursor, nativeGetTouchX, nativeGetTouchY, nativeGetTouchPosition, nativeGetTouchPointId, nativeGetTouchPointCount, nativeSetGesturesEnabled, nativeIsGestureDetected, nativeGetGestureDetected, nativeGetGestureHoldDuration, nativeGetGestureDragVector, nativeGetGestureDragAngle, nativeGetGesturePinchVector, nativeGetGesturePinchAngle, nativeSetShapesTexture, nativeGetShapesTexture, nativeGetShapesTextureRectangle, nativeDrawPixel, nativeDrawPixelV, nativeDrawLine, nativeDrawLineV, nativeDrawLineEx, nativeDrawLineStrip, nativeDrawLineBezier, nativeDrawLineDashed, nativeDrawCircle, nativeDrawCircleV, nativeDrawCircleGradient, nativeDrawCircleSector, nativeDrawCircleSectorLines, nativeDrawCircleLines, nativeDrawCircleLinesV, nativeDrawEllipse, nativeDrawEllipseV, nativeDrawEllipseLines, nativeDrawEllipseLinesV, nativeDrawRing, nativeDrawRingLines, nativeDrawRectangle, nativeDrawRectangleV, nativeDrawRectangleRec, nativeDrawRectanglePro, nativeDrawRectangleGradientV, nativeDrawRectangleGradientH, nativeDrawRectangleGradientEx, nativeDrawRectangleLines, nativeDrawRectangleLinesEx, nativeDrawRectangleRounded, nativeDrawRectangleRoundedLines, nativeDrawRectangleRoundedLinesEx, nativeDrawTriangle, nativeDrawTriangleLines, nativeDrawTriangleFan, nativeDrawTriangleStrip, nativeDrawPoly, nativeDrawPolyLines, nativeDrawPolyLinesEx, nativeDrawSplineLinear, nativeDrawSplineBasis, nativeDrawSplineCatmullRom, nativeDrawSplineBezierQuadratic, nativeDrawSplineBezierCubic, nativeDrawSplineSegmentLinear, nativeDrawSplineSegmentBasis, nativeDrawSplineSegmentCatmullRom, nativeDrawSplineSegmentBezierQuadratic, nativeDrawSplineSegmentBezierCubic, nativeGetSplinePointLinear, nativeGetSplinePointBasis, nativeGetSplinePointCatmullRom, nativeGetSplinePointBezierQuad, nativeGetSplinePointBezierCubic, nativeCheckCollisionRecs, nativeCheckCollisionCircles, nativeCheckCollisionCircleRec, nativeCheckCollisionCircleLine, nativeCheckCollisionPointRec, nativeCheckCollisionPointCircle, nativeCheckCollisionPointTriangle, nativeCheckCollisionPointLine, nativeCheckCollisionPointPoly, nativeGetCollisionRec, nativeLoadImage, nativeLoadImageRaw, nativeLoadImageFromMemory, nativeLoadImageFromTexture, nativeLoadImageFromScreen, nativeIsImageValid, nativeUnloadImage, nativeExportImage, nativeExportImageAsCode, nativeGenImageColor, nativeGenImageGradientLinear, nativeGenImageGradientRadial, nativeGenImageGradientSquare, nativeGenImageChecked, nativeGenImageWhiteNoise, nativeGenImagePerlinNoise, nativeGenImageCellular, nativeGenImageText, nativeImageCopy, nativeImageFromImage, nativeImageFromChannel, nativeImageText, nativeImageTextEx, nativeImageFormat, nativeImageToPOT, nativeImageCrop, nativeImageAlphaCrop, nativeImageAlphaClear, nativeImageAlphaMask, nativeImageAlphaPremultiply, nativeImageBlurGaussian, nativeImageKernelConvolution, nativeImageResize, nativeImageResizeNN, nativeImageResizeCanvas, nativeImageMipmaps, nativeImageDither, nativeImageFlipVertical, nativeImageFlipHorizontal, nativeImageRotate, nativeImageRotateCW, nativeImageRotateCCW, nativeImageColorTint, nativeImageColorInvert, nativeImageColorGrayscale, nativeImageColorContrast, nativeImageColorBrightness, nativeImageColorReplace, nativeGetImageAlphaBorder, nativeGetImageColor, nativeImageClearBackground, nativeImageDrawPixel, nativeImageDrawPixelV, nativeImageDrawLine, nativeImageDrawLineV, nativeImageDrawLineEx, nativeImageDrawCircle, nativeImageDrawCircleV, nativeImageDrawCircleLines, nativeImageDrawCircleLinesV, nativeImageDrawRectangle, nativeImageDrawRectangleV, nativeImageDrawRectangleRec, nativeImageDrawRectangleLines, nativeImageDrawTriangle, nativeImageDrawTriangleEx, nativeImageDrawTriangleLines, nativeImageDrawTriangleFan, nativeImageDrawTriangleStrip, nativeImageDraw, nativeImageDrawText, nativeImageDrawTextEx, nativeLoadTexture, nativeLoadTextureFromImage, nativeLoadTextureCubemap, nativeLoadRenderTexture, nativeIsTextureValid, nativeUnloadTexture, nativeIsRenderTextureValid, nativeUnloadRenderTexture, nativeUpdateTexture, nativeUpdateTextureRec, nativeGenTextureMipmaps, nativeSetTextureFilter, nativeSetTextureWrap, nativeDrawTexture, nativeDrawTextureV, nativeDrawTextureEx, nativeDrawTextureRec, nativeDrawTexturePro, nativeDrawTextureNPatch, nativeColorIsEqual, nativeFade, nativeColorToInt, nativeColorNormalize, nativeColorFromNormalized, nativeColorToHSV, nativeColorFromHSV, nativeColorTint, nativeColorBrightness, nativeColorContrast, nativeColorAlpha, nativeColorAlphaBlend, nativeColorLerp, nativeGetColor, nativeGetPixelDataSize, nativeGetFontDefault, nativeLoadFont, nativeLoadFontEx, nativeLoadFontFromImage, nativeLoadFontFromMemory, nativeIsFontValid, nativeUnloadFontData, nativeUnloadFont, nativeExportFontAsCode, nativeDrawFPS, nativeDrawText, nativeDrawTextEx, nativeDrawTextPro, nativeDrawTextCodepoint, nativeDrawTextCodepoints, nativeSetTextLineSpacing, nativeMeasureText, nativeMeasureTextEx, nativeMeasureTextCodepoints, nativeGetGlyphIndex, nativeGetGlyphInfo, nativeGetGlyphAtlasRec, nativeLoadUTF8, nativeGetCodepointCount, nativeTextCopy, nativeTextIsEqual, nativeTextLength, nativeTextSubtext, nativeTextRemoveSpaces, nativeGetTextBetween, nativeTextReplace, nativeTextReplaceAlloc, nativeTextReplaceBetween, nativeTextReplaceBetweenAlloc, nativeTextInsert, nativeTextInsertAlloc, nativeTextFindIndex, nativeTextToUpper, nativeTextToLower, nativeTextToPascal, nativeTextToSnake, nativeTextToCamel, nativeTextToInteger, nativeTextToFloat, nativeDrawLine3D, nativeDrawPoint3D, nativeDrawCircle3D, nativeDrawTriangle3D, nativeDrawTriangleStrip3D, nativeDrawCube, nativeDrawCubeV, nativeDrawCubeWires, nativeDrawCubeWiresV, nativeDrawSphere, nativeDrawSphereEx, nativeDrawSphereWires, nativeDrawCylinder, nativeDrawCylinderEx, nativeDrawCylinderWires, nativeDrawCylinderWiresEx, nativeDrawCapsule, nativeDrawCapsuleWires, nativeDrawPlane, nativeDrawRay, nativeDrawGrid, nativeLoadModel, nativeLoadModelFromMesh, nativeIsModelValid, nativeUnloadModel, nativeGetModelBoundingBox, nativeDrawModel, nativeDrawModelEx, nativeDrawModelWires, nativeDrawModelWiresEx, nativeDrawBoundingBox, nativeDrawBillboard, nativeDrawBillboardRec, nativeDrawBillboardPro, nativeUploadMesh, nativeUpdateMeshBuffer, nativeUnloadMesh, nativeDrawMesh, nativeDrawMeshInstanced, nativeGetMeshBoundingBox, nativeGenMeshTangents, nativeExportMesh, nativeExportMeshAsCode, nativeGenMeshPoly, nativeGenMeshPlane, nativeGenMeshCube, nativeGenMeshSphere, nativeGenMeshHemiSphere, nativeGenMeshCylinder, nativeGenMeshCone, nativeGenMeshTorus, nativeGenMeshKnot, nativeGenMeshHeightmap, nativeGenMeshCubicmap, nativeLoadMaterialDefault, nativeIsMaterialValid, nativeUnloadMaterial, nativeSetMaterialTexture, nativeSetModelMeshMaterial, nativeUpdateModelAnimation, nativeUpdateModelAnimationEx, nativeUnloadModelAnimations, nativeIsModelAnimationValid, nativeCheckCollisionSpheres, nativeCheckCollisionBoxes, nativeCheckCollisionBoxSphere, nativeGetRayCollisionSphere, nativeGetRayCollisionBox, nativeGetRayCollisionMesh, nativeGetRayCollisionTriangle, nativeGetRayCollisionQuad, nativeInitAudioDevice, nativeCloseAudioDevice, nativeIsAudioDeviceReady, nativeSetMasterVolume, nativeGetMasterVolume, nativeLoadWave, nativeLoadWaveFromMemory, nativeIsWaveValid, nativeLoadSound, nativeLoadSoundFromWave, nativeLoadSoundAlias, nativeIsSoundValid, nativeUpdateSound, nativeUnloadWave, nativeUnloadSound, nativeUnloadSoundAlias, nativeExportWave, nativeExportWaveAsCode, nativePlaySound, nativeStopSound, nativePauseSound, nativeResumeSound, nativeIsSoundPlaying, nativeSetSoundVolume, nativeSetSoundPitch, nativeSetSoundPan, nativeWaveCopy, nativeWaveCrop, nativeWaveFormat, nativeLoadMusicStream, nativeLoadMusicStreamFromMemory, nativeIsMusicValid, nativeUnloadMusicStream, nativePlayMusicStream, nativeIsMusicStreamPlaying, nativeUpdateMusicStream, nativeStopMusicStream, nativePauseMusicStream, nativeResumeMusicStream, nativeSeekMusicStream, nativeSetMusicVolume, nativeSetMusicPitch, nativeSetMusicPan, nativeGetMusicTimeLength, nativeGetMusicTimePlayed, nativeLoadAudioStream, nativeIsAudioStreamValid, nativeUnloadAudioStream, nativeUpdateAudioStream, nativeIsAudioStreamProcessed, nativePlayAudioStream, nativePauseAudioStream, nativeResumeAudioStream, nativeIsAudioStreamPlaying, nativeStopAudioStream, nativeSetAudioStreamVolume, nativeSetAudioStreamPitch, nativeSetAudioStreamPan, nativeSetAudioStreamBufferSizeDefault, nativeTraceLogText, nativeLoadFileDataCopy, nativeCompressDataCopy, nativeDecompressDataCopy, nativeEncodeDataBase64Copy, nativeDecodeDataBase64Copy, nativeComputeMD5, nativeComputeSHA1, nativeComputeSHA256, nativeLoadRandomSequenceCopy, nativeExportImageToMemoryCopy, nativeLoadImageColorsCopy, nativeLoadImagePaletteCopy, nativeLoadCodepointsCopy, nativeCodepointToUTF8Copy, nativeLoadTextLinesCopy, nativeTextSplitCopy, nativeLoadWaveSamplesCopy, nativeGetPixelColorCopy, nativeSetPixelColorCopy, nativeSetWindowIconsCopy, nativeUpdateCameraCopy, nativeUpdateCameraProCopy, nativeCheckCollisionLinesCopy, nativeLoadImageAnimCopy, nativeLoadImageAnimFromMemoryCopy, nativeGetCodepointCopy, nativeGetCodepointNextCopy, nativeGetCodepointPreviousCopy } from "./native";
+// Generated from the official raylib 6.2 API metadata.
+import { nativeInitWindow, nativeCloseWindow, nativeWindowShouldClose, nativeIsWindowReady, nativeIsWindowFullscreen, nativeIsWindowHidden, nativeIsWindowMinimized, nativeIsWindowMaximized, nativeIsWindowFocused, nativeIsWindowResized, nativeIsWindowState, nativeSetWindowState, nativeClearWindowState, nativeToggleFullscreen, nativeToggleBorderlessWindowed, nativeMaximizeWindow, nativeMinimizeWindow, nativeRestoreWindow, nativeSetWindowIcon, nativeSetWindowTitle, nativeSetWindowPosition, nativeSetWindowMonitor, nativeSetWindowMinSize, nativeSetWindowMaxSize, nativeSetWindowSize, nativeSetWindowOpacity, nativeSetWindowFocused, nativeGetScreenWidth, nativeGetScreenHeight, nativeGetRenderWidth, nativeGetRenderHeight, nativeGetMonitorCount, nativeGetCurrentMonitor, nativeGetMonitorPosition, nativeGetMonitorWidth, nativeGetMonitorHeight, nativeGetMonitorPhysicalWidth, nativeGetMonitorPhysicalHeight, nativeGetMonitorRefreshRate, nativeGetWindowPosition, nativeGetWindowScaleDPI, nativeGetMonitorName, nativeSetClipboardText, nativeGetClipboardText, nativeGetClipboardImage, nativeEnableEventWaiting, nativeDisableEventWaiting, nativeShowCursor, nativeHideCursor, nativeIsCursorHidden, nativeEnableCursor, nativeDisableCursor, nativeIsCursorOnScreen, nativeClearBackground, nativeBeginDrawing, nativeEndDrawing, nativeBeginMode2D, nativeEndMode2D, nativeBeginMode3D, nativeEndMode3D, nativeBeginTextureMode, nativeEndTextureMode, nativeBeginShaderMode, nativeEndShaderMode, nativeBeginBlendMode, nativeEndBlendMode, nativeBeginScissorMode, nativeEndScissorMode, nativeBeginVrStereoMode, nativeEndVrStereoMode, nativeLoadVrStereoConfig, nativeUnloadVrStereoConfig, nativeLoadShader, nativeLoadShaderFromMemory, nativeIsShaderValid, nativeGetShaderLocation, nativeGetShaderLocationAttrib, nativeSetShaderValue, nativeSetShaderValueV, nativeSetShaderValueMatrix, nativeSetShaderValueTexture, nativeUnloadShader, nativeGetScreenToWorldRay, nativeGetScreenToWorldRayEx, nativeGetWorldToScreen, nativeGetWorldToScreenEx, nativeGetWorldToScreen2D, nativeGetScreenToWorld2D, nativeGetCameraMatrix, nativeGetCameraMatrix2D, nativeSetTargetFPS, nativeGetFrameTime, nativeGetTime, nativeGetFPS, nativeSwapScreenBuffer, nativePollInputEvents, nativeWaitTime, nativeSetRandomSeed, nativeGetRandomValue, nativeTakeScreenshot, nativeSetConfigFlags, nativeOpenURL, nativeSetTraceLogLevel, nativeSaveFileData, nativeExportDataAsCode, nativeLoadFileText, nativeSaveFileText, nativeFileRename, nativeFileRemove, nativeFileCopy, nativeFileMove, nativeFileTextReplace, nativeFileTextFindIndex, nativeFileExists, nativeDirectoryExists, nativeIsFileExtension, nativeIsFileHidden, nativeGetFileLength, nativeGetFileModTime, nativeGetFileExtension, nativeGetFileName, nativeGetFileNameWithoutExt, nativeGetDirectoryPath, nativeGetPrevDirectoryPath, nativeGetWorkingDirectory, nativeGetApplicationDirectory, nativeMakeDirectory, nativeChangeDirectory, nativeIsPathFile, nativeIsPathDirectory, nativeIsPathAbsolute, nativeIsFileNameValid, nativeLoadDirectoryFiles, nativeLoadDirectoryFilesEx, nativeUnloadDirectoryFiles, nativeIsFileDropped, nativeLoadDroppedFiles, nativeUnloadDroppedFiles, nativeGetDirectoryFileCount, nativeGetDirectoryFileCountEx, nativeComputeCRC32, nativeLoadAutomationEventList, nativeUnloadAutomationEventList, nativeExportAutomationEventList, nativeSetAutomationEventList, nativeSetAutomationEventBaseFrame, nativeStartAutomationEventRecording, nativeStopAutomationEventRecording, nativePlayAutomationEvent, nativeIsKeyPressed, nativeIsKeyPressedRepeat, nativeIsKeyDown, nativeIsKeyReleased, nativeIsKeyUp, nativeGetKeyPressed, nativeGetCharPressed, nativeGetKeyName, nativeSetExitKey, nativeIsGamepadAvailable, nativeGetGamepadName, nativeIsGamepadButtonPressed, nativeIsGamepadButtonDown, nativeIsGamepadButtonReleased, nativeIsGamepadButtonUp, nativeGetGamepadButtonPressed, nativeGetGamepadAxisCount, nativeGetGamepadAxisMovement, nativeSetGamepadMappings, nativeSetGamepadVibration, nativeIsMouseButtonPressed, nativeIsMouseButtonDown, nativeIsMouseButtonReleased, nativeIsMouseButtonUp, nativeGetMouseX, nativeGetMouseY, nativeGetMousePosition, nativeGetMouseDelta, nativeSetMousePosition, nativeSetMouseOffset, nativeSetMouseScale, nativeGetMouseWheelMove, nativeGetMouseWheelMoveV, nativeSetMouseCursor, nativeGetTouchX, nativeGetTouchY, nativeGetTouchPosition, nativeGetTouchPointId, nativeGetTouchPointCount, nativeSetGesturesEnabled, nativeIsGestureDetected, nativeGetGestureDetected, nativeGetGestureHoldDuration, nativeGetGestureDragVector, nativeGetGestureDragAngle, nativeGetGesturePinchVector, nativeGetGesturePinchAngle, nativeSetShapesTexture, nativeGetShapesTexture, nativeGetShapesTextureRectangle, nativeDrawPixel, nativeDrawPixelV, nativeDrawLine, nativeDrawLineV, nativeDrawLineEx, nativeDrawLineStrip, nativeDrawLineBezier, nativeDrawLineDashed, nativeDrawTriangle, nativeDrawTriangleGradient, nativeDrawTriangleLines, nativeDrawTriangleLinesEx, nativeDrawTriangleFan, nativeDrawTriangleStrip, nativeDrawRectangle, nativeDrawRectangleV, nativeDrawRectangleRec, nativeDrawRectanglePro, nativeDrawRectangleGradientV, nativeDrawRectangleGradientH, nativeDrawRectangleGradientEx, nativeDrawRectangleLines, nativeDrawRectangleLinesEx, nativeDrawRectangleRounded, nativeDrawRectangleRoundedLines, nativeDrawRectangleRoundedLinesEx, nativeDrawPoly, nativeDrawPolyLines, nativeDrawPolyLinesEx, nativeDrawCircle, nativeDrawCircleV, nativeDrawCircleGradient, nativeDrawCircleSector, nativeDrawCircleSectorLines, nativeDrawCircleSectorLinesEx, nativeDrawCircleLines, nativeDrawCircleLinesV, nativeDrawCircleLinesEx, nativeDrawEllipse, nativeDrawEllipseV, nativeDrawEllipseLines, nativeDrawEllipseLinesV, nativeDrawEllipseLinesEx, nativeDrawRing, nativeDrawRingLines, nativeDrawRingLinesEx, nativeDrawSplineLinear, nativeDrawSplineBasis, nativeDrawSplineCatmullRom, nativeDrawSplineBezierQuadratic, nativeDrawSplineBezierCubic, nativeDrawSplineSegmentLinear, nativeDrawSplineSegmentBasis, nativeDrawSplineSegmentCatmullRom, nativeDrawSplineSegmentBezierQuadratic, nativeDrawSplineSegmentBezierCubic, nativeGetSplinePointLinear, nativeGetSplinePointBasis, nativeGetSplinePointCatmullRom, nativeGetSplinePointBezierQuadratic, nativeGetSplinePointBezierCubic, nativeCheckCollisionRecs, nativeCheckCollisionCircles, nativeCheckCollisionCircleRec, nativeCheckCollisionCircleLine, nativeCheckCollisionPointRec, nativeCheckCollisionPointCircle, nativeCheckCollisionPointTriangle, nativeCheckCollisionPointLine, nativeCheckCollisionPointPoly, nativeGetCollisionRec, nativeLoadImage, nativeLoadImageRaw, nativeLoadImageFromMemory, nativeLoadImageFromTexture, nativeLoadImageFromScreen, nativeIsImageValid, nativeUnloadImage, nativeExportImage, nativeExportImageAsCode, nativeGenImageColor, nativeGenImageGradientLinear, nativeGenImageGradientRadial, nativeGenImageGradientSquare, nativeGenImageChecked, nativeGenImageWhiteNoise, nativeGenImagePerlinNoise, nativeGenImageCellular, nativeGenImageText, nativeImageCopy, nativeImageFromImage, nativeImageFromChannel, nativeImageText, nativeImageTextEx, nativeImageFormat, nativeImageToPOT, nativeImageCrop, nativeImageAlphaCrop, nativeImageAlphaClear, nativeImageAlphaMask, nativeImageAlphaPremultiply, nativeImageBlurGaussian, nativeImageKernelConvolution, nativeImageResize, nativeImageResizeNN, nativeImageResizeCanvas, nativeImageMipmaps, nativeImageDither, nativeImageFlipVertical, nativeImageFlipHorizontal, nativeImageRotate, nativeImageRotateCW, nativeImageRotateCCW, nativeImageColorTint, nativeImageColorInvert, nativeImageColorGrayscale, nativeImageColorContrast, nativeImageColorBrightness, nativeImageColorReplace, nativeGetImageAlphaBorder, nativeGetImageColor, nativeImageClearBackground, nativeImageDrawPixel, nativeImageDrawPixelV, nativeImageDrawLine, nativeImageDrawLineV, nativeImageDrawLineEx, nativeImageDrawLineStrip, nativeImageDrawTriangle, nativeImageDrawTriangleGradient, nativeImageDrawTriangleLines, nativeImageDrawTriangleFan, nativeImageDrawTriangleStrip, nativeImageDrawRectangle, nativeImageDrawRectangleV, nativeImageDrawRectangleRec, nativeImageDrawRectanglePro, nativeImageDrawRectangleLines, nativeImageDrawRectangleLinesEx, nativeImageDrawRectangleGradientEx, nativeImageDrawCircle, nativeImageDrawCircleV, nativeImageDrawCircleLines, nativeImageDrawCircleLinesV, nativeImageDrawCircleGradient, nativeImageDrawImage, nativeImageDrawImageEx, nativeImageDrawImageRec, nativeImageDrawImagePro, nativeImageDrawText, nativeImageDrawTextEx, nativeImageDrawTextPro, nativeLoadTexture, nativeLoadTextureFromImage, nativeLoadTextureCubemap, nativeLoadRenderTexture, nativeLoadRenderTextureEx, nativeIsTextureValid, nativeUnloadTexture, nativeIsRenderTextureValid, nativeUnloadRenderTexture, nativeUpdateTexture, nativeUpdateTextureRec, nativeGenTextureMipmaps, nativeSetTextureFilter, nativeSetTextureWrap, nativeDrawTexture, nativeDrawTextureV, nativeDrawTextureEx, nativeDrawTextureRec, nativeDrawTexturePro, nativeDrawTextureNPatch, nativeColorIsEqual, nativeFade, nativeColorToInt, nativeColorNormalize, nativeColorFromNormalized, nativeColorToHSV, nativeColorFromHSV, nativeColorTint, nativeColorBrightness, nativeColorContrast, nativeColorAlpha, nativeColorAlphaBlend, nativeColorLerp, nativeGetColor, nativeGetPixelDataSize, nativeGetFontDefault, nativeLoadFont, nativeLoadFontEx, nativeLoadFontFromImage, nativeLoadFontFromMemory, nativeIsFontValid, nativeUnloadFontData, nativeUnloadFont, nativeExportFontAsCode, nativeDrawFPS, nativeDrawText, nativeDrawTextEx, nativeDrawTextPro, nativeDrawTextCodepoint, nativeDrawTextCodepoints, nativeSetTextLineSpacing, nativeMeasureText, nativeMeasureTextEx, nativeMeasureTextCodepoints, nativeGetGlyphIndex, nativeGetGlyphInfo, nativeGetGlyphAtlasRec, nativeLoadUTF8, nativeGetCodepointCount, nativeTextCopy, nativeTextIsEqual, nativeTextLength, nativeTextSubtext, nativeTextRemoveSpaces, nativeGetTextBetween, nativeTextReplace, nativeTextReplaceAlloc, nativeTextReplaceBetween, nativeTextReplaceBetweenAlloc, nativeTextInsert, nativeTextInsertAlloc, nativeTextFindIndex, nativeTextToUpper, nativeTextToLower, nativeTextToPascal, nativeTextToSnake, nativeTextToCamel, nativeTextToInteger, nativeTextToFloat, nativeDrawLine3D, nativeDrawPoint3D, nativeDrawCircle3D, nativeDrawTriangle3D, nativeDrawTriangleStrip3D, nativeDrawCube, nativeDrawCubeV, nativeDrawCubeWires, nativeDrawCubeWiresV, nativeDrawSphere, nativeDrawSphereEx, nativeDrawSphereWires, nativeDrawCylinder, nativeDrawCylinderEx, nativeDrawCylinderWires, nativeDrawCylinderWiresEx, nativeDrawCapsule, nativeDrawCapsuleWires, nativeDrawPlane, nativeDrawRay, nativeDrawGrid, nativeLoadModel, nativeLoadModelFromMesh, nativeIsModelValid, nativeUnloadModel, nativeGetModelBoundingBox, nativeDrawModel, nativeDrawModelEx, nativeDrawModelWires, nativeDrawModelWiresEx, nativeDrawBoundingBox, nativeDrawBillboard, nativeDrawBillboardRec, nativeDrawBillboardPro, nativeUploadMesh, nativeUpdateMeshBuffer, nativeUnloadMesh, nativeDrawMesh, nativeDrawMeshInstanced, nativeGetMeshBoundingBox, nativeGenMeshTangents, nativeExportMesh, nativeExportMeshAsCode, nativeGenMeshPoly, nativeGenMeshPlane, nativeGenMeshCube, nativeGenMeshSphere, nativeGenMeshHemiSphere, nativeGenMeshCylinder, nativeGenMeshCone, nativeGenMeshTorus, nativeGenMeshKnot, nativeGenMeshHeightmap, nativeGenMeshCubicmap, nativeLoadMaterialDefault, nativeIsMaterialValid, nativeUnloadMaterial, nativeSetMaterialTexture, nativeSetModelMeshMaterial, nativeUpdateModelAnimation, nativeUpdateModelAnimationEx, nativeUnloadModelAnimations, nativeIsModelAnimationValid, nativeCheckCollisionSpheres, nativeCheckCollisionBoxes, nativeCheckCollisionBoxSphere, nativeGetRayCollisionSphere, nativeGetRayCollisionBox, nativeGetRayCollisionMesh, nativeGetRayCollisionTriangle, nativeGetRayCollisionQuad, nativeInitAudioDevice, nativeCloseAudioDevice, nativeIsAudioDeviceReady, nativeSetMasterVolume, nativeGetMasterVolume, nativeLoadWave, nativeLoadWaveFromMemory, nativeIsWaveValid, nativeLoadSound, nativeLoadSoundFromWave, nativeLoadSoundAlias, nativeIsSoundValid, nativeUpdateSound, nativeUnloadWave, nativeUnloadSound, nativeUnloadSoundAlias, nativeExportWave, nativeExportWaveAsCode, nativePlaySound, nativeStopSound, nativePauseSound, nativeResumeSound, nativeIsSoundPlaying, nativeSetSoundVolume, nativeSetSoundPitch, nativeSetSoundPan, nativeWaveCopy, nativeWaveCrop, nativeWaveFormat, nativeLoadMusicStream, nativeLoadMusicStreamFromMemory, nativeIsMusicValid, nativeUnloadMusicStream, nativePlayMusicStream, nativeIsMusicStreamPlaying, nativeUpdateMusicStream, nativeStopMusicStream, nativePauseMusicStream, nativeResumeMusicStream, nativeSeekMusicStream, nativeSetMusicVolume, nativeSetMusicPitch, nativeSetMusicPan, nativeGetMusicTimeLength, nativeGetMusicTimePlayed, nativeLoadAudioStream, nativeIsAudioStreamValid, nativeUnloadAudioStream, nativeUpdateAudioStream, nativeIsAudioStreamProcessed, nativePlayAudioStream, nativePauseAudioStream, nativeResumeAudioStream, nativeIsAudioStreamPlaying, nativeStopAudioStream, nativeSetAudioStreamVolume, nativeSetAudioStreamPitch, nativeSetAudioStreamPan, nativeSetAudioStreamBufferSizeDefault, nativeTraceLogText, nativeLoadFileDataCopy, nativeCompressDataCopy, nativeDecompressDataCopy, nativeEncodeDataBase64Copy, nativeDecodeDataBase64Copy, nativeComputeMD5, nativeComputeSHA1, nativeComputeSHA256, nativeLoadRandomSequenceCopy, nativeExportImageToMemoryCopy, nativeLoadImageColorsCopy, nativeLoadImagePaletteCopy, nativeLoadCodepointsCopy, nativeCodepointToUTF8Copy, nativeLoadTextLinesCopy, nativeTextSplitCopy, nativeLoadWaveSamplesCopy, nativeGetPixelColorCopy, nativeSetPixelColorCopy, nativeSetWindowIconsCopy, nativeUpdateCameraCopy, nativeUpdateCameraProCopy, nativeCheckCollisionLinesCopy, nativeLoadImageAnimCopy, nativeLoadImageAnimFromMemoryCopy, nativeGetCodepointCopy, nativeGetCodepointNextCopy, nativeGetCodepointPreviousCopy } from "./native";
 export * from "./types";
 export * from "./constants";
 export function initWindow(width, height, title) {
@@ -526,6 +526,9 @@ export function directoryExists(dirPath) {
 export function isFileExtension(fileName, ext) {
     return nativeIsFileExtension(fileName, true, ext, true);
 }
+export function isFileHidden(filePath) {
+    return nativeIsFileHidden(filePath, true);
+}
 export function getFileLength(fileName) {
     return nativeGetFileLength(fileName, true);
 }
@@ -575,6 +578,12 @@ export function changeDirectory(dirPath) {
 }
 export function isPathFile(path) {
     return nativeIsPathFile(path, true);
+}
+export function isPathDirectory(path) {
+    return nativeIsPathDirectory(path, true);
+}
+export function isPathAbsolute(path) {
+    return nativeIsPathAbsolute(path, true);
 }
 export function isFileNameValid(fileName) {
     return nativeIsFileNameValid(fileName, true);
@@ -805,8 +814,8 @@ export function getGesturePinchVector() {
 export function getGesturePinchAngle() {
     return nativeGetGesturePinchAngle();
 }
-export function setShapesTexture(texture, source) {
-    nativeSetShapesTexture(texture.handle, source.x, source.y, source.width, source.height);
+export function setShapesTexture(texture, rec) {
+    nativeSetShapesTexture(texture.handle, rec.x, rec.y, rec.width, rec.height);
 }
 export function getShapesTexture() {
     return { handle: nativeGetShapesTexture(), kind: "Texture" };
@@ -850,44 +859,33 @@ export function drawLineBezier(startPos, endPos, thick, color) {
 export function drawLineDashed(startPos, endPos, dashSize, spaceSize, color) {
     nativeDrawLineDashed(startPos.x, startPos.y, endPos.x, endPos.y, dashSize, spaceSize, color.r, color.g, color.b, color.a);
 }
-export function drawCircle(centerX, centerY, radius, color) {
-    nativeDrawCircle(centerX, centerY, radius, color.r, color.g, color.b, color.a);
+export function drawTriangle(v1, v2, v3, color) {
+    nativeDrawTriangle(v1.x, v1.y, v2.x, v2.y, v3.x, v3.y, color.r, color.g, color.b, color.a);
 }
-export function drawCircleV(center, radius, color) {
-    nativeDrawCircleV(center.x, center.y, radius, color.r, color.g, color.b, color.a);
+export function drawTriangleGradient(v1, v2, v3, c1, c2, c3) {
+    nativeDrawTriangleGradient(v1.x, v1.y, v2.x, v2.y, v3.x, v3.y, c1.r, c1.g, c1.b, c1.a, c2.r, c2.g, c2.b, c2.a, c3.r, c3.g, c3.b, c3.a);
 }
-export function drawCircleGradient(center, radius, inner, outer) {
-    nativeDrawCircleGradient(center.x, center.y, radius, inner.r, inner.g, inner.b, inner.a, outer.r, outer.g, outer.b, outer.a);
+export function drawTriangleLines(v1, v2, v3, color) {
+    nativeDrawTriangleLines(v1.x, v1.y, v2.x, v2.y, v3.x, v3.y, color.r, color.g, color.b, color.a);
 }
-export function drawCircleSector(center, radius, startAngle, endAngle, segments, color) {
-    nativeDrawCircleSector(center.x, center.y, radius, startAngle, endAngle, segments, color.r, color.g, color.b, color.a);
+export function drawTriangleLinesEx(v1, v2, v3, thick, color) {
+    nativeDrawTriangleLinesEx(v1.x, v1.y, v2.x, v2.y, v3.x, v3.y, thick, color.r, color.g, color.b, color.a);
 }
-export function drawCircleSectorLines(center, radius, startAngle, endAngle, segments, color) {
-    nativeDrawCircleSectorLines(center.x, center.y, radius, startAngle, endAngle, segments, color.r, color.g, color.b, color.a);
+export function drawTriangleFan(points, pointCount, color) {
+    nativeDrawTriangleFan((index, component) => { const item = points[index]; if (item === undefined)
+        return 0; switch (component) {
+        case 0: return item.x;
+        case 1: return item.y;
+        default: return 0;
+    } }, pointCount, color.r, color.g, color.b, color.a);
 }
-export function drawCircleLines(centerX, centerY, radius, color) {
-    nativeDrawCircleLines(centerX, centerY, radius, color.r, color.g, color.b, color.a);
-}
-export function drawCircleLinesV(center, radius, color) {
-    nativeDrawCircleLinesV(center.x, center.y, radius, color.r, color.g, color.b, color.a);
-}
-export function drawEllipse(centerX, centerY, radiusH, radiusV, color) {
-    nativeDrawEllipse(centerX, centerY, radiusH, radiusV, color.r, color.g, color.b, color.a);
-}
-export function drawEllipseV(center, radiusH, radiusV, color) {
-    nativeDrawEllipseV(center.x, center.y, radiusH, radiusV, color.r, color.g, color.b, color.a);
-}
-export function drawEllipseLines(centerX, centerY, radiusH, radiusV, color) {
-    nativeDrawEllipseLines(centerX, centerY, radiusH, radiusV, color.r, color.g, color.b, color.a);
-}
-export function drawEllipseLinesV(center, radiusH, radiusV, color) {
-    nativeDrawEllipseLinesV(center.x, center.y, radiusH, radiusV, color.r, color.g, color.b, color.a);
-}
-export function drawRing(center, innerRadius, outerRadius, startAngle, endAngle, segments, color) {
-    nativeDrawRing(center.x, center.y, innerRadius, outerRadius, startAngle, endAngle, segments, color.r, color.g, color.b, color.a);
-}
-export function drawRingLines(center, innerRadius, outerRadius, startAngle, endAngle, segments, color) {
-    nativeDrawRingLines(center.x, center.y, innerRadius, outerRadius, startAngle, endAngle, segments, color.r, color.g, color.b, color.a);
+export function drawTriangleStrip(points, pointCount, color) {
+    nativeDrawTriangleStrip((index, component) => { const item = points[index]; if (item === undefined)
+        return 0; switch (component) {
+        case 0: return item.x;
+        case 1: return item.y;
+        default: return 0;
+    } }, pointCount, color.r, color.g, color.b, color.a);
 }
 export function drawRectangle(posX, posY, width, height, color) {
     nativeDrawRectangle(posX, posY, width, height, color.r, color.g, color.b, color.a);
@@ -907,14 +905,14 @@ export function drawRectangleGradientV(posX, posY, width, height, top, bottom) {
 export function drawRectangleGradientH(posX, posY, width, height, left, right) {
     nativeDrawRectangleGradientH(posX, posY, width, height, left.r, left.g, left.b, left.a, right.r, right.g, right.b, right.a);
 }
-export function drawRectangleGradientEx(rec, topLeft, bottomLeft, bottomRight, topRight) {
-    nativeDrawRectangleGradientEx(rec.x, rec.y, rec.width, rec.height, topLeft.r, topLeft.g, topLeft.b, topLeft.a, bottomLeft.r, bottomLeft.g, bottomLeft.b, bottomLeft.a, bottomRight.r, bottomRight.g, bottomRight.b, bottomRight.a, topRight.r, topRight.g, topRight.b, topRight.a);
+export function drawRectangleGradientEx(rec, col1, col2, col3, col4) {
+    nativeDrawRectangleGradientEx(rec.x, rec.y, rec.width, rec.height, col1.r, col1.g, col1.b, col1.a, col2.r, col2.g, col2.b, col2.a, col3.r, col3.g, col3.b, col3.a, col4.r, col4.g, col4.b, col4.a);
 }
 export function drawRectangleLines(posX, posY, width, height, color) {
     nativeDrawRectangleLines(posX, posY, width, height, color.r, color.g, color.b, color.a);
 }
-export function drawRectangleLinesEx(rec, lineThick, color) {
-    nativeDrawRectangleLinesEx(rec.x, rec.y, rec.width, rec.height, lineThick, color.r, color.g, color.b, color.a);
+export function drawRectangleLinesEx(rec, thick, color) {
+    nativeDrawRectangleLinesEx(rec.x, rec.y, rec.width, rec.height, thick, color.r, color.g, color.b, color.a);
 }
 export function drawRectangleRounded(rec, roundness, segments, color) {
     nativeDrawRectangleRounded(rec.x, rec.y, rec.width, rec.height, roundness, segments, color.r, color.g, color.b, color.a);
@@ -922,30 +920,8 @@ export function drawRectangleRounded(rec, roundness, segments, color) {
 export function drawRectangleRoundedLines(rec, roundness, segments, color) {
     nativeDrawRectangleRoundedLines(rec.x, rec.y, rec.width, rec.height, roundness, segments, color.r, color.g, color.b, color.a);
 }
-export function drawRectangleRoundedLinesEx(rec, roundness, segments, lineThick, color) {
-    nativeDrawRectangleRoundedLinesEx(rec.x, rec.y, rec.width, rec.height, roundness, segments, lineThick, color.r, color.g, color.b, color.a);
-}
-export function drawTriangle(v1, v2, v3, color) {
-    nativeDrawTriangle(v1.x, v1.y, v2.x, v2.y, v3.x, v3.y, color.r, color.g, color.b, color.a);
-}
-export function drawTriangleLines(v1, v2, v3, color) {
-    nativeDrawTriangleLines(v1.x, v1.y, v2.x, v2.y, v3.x, v3.y, color.r, color.g, color.b, color.a);
-}
-export function drawTriangleFan(points, pointCount, color) {
-    nativeDrawTriangleFan((index, component) => { const item = points[index]; if (item === undefined)
-        return 0; switch (component) {
-        case 0: return item.x;
-        case 1: return item.y;
-        default: return 0;
-    } }, pointCount, color.r, color.g, color.b, color.a);
-}
-export function drawTriangleStrip(points, pointCount, color) {
-    nativeDrawTriangleStrip((index, component) => { const item = points[index]; if (item === undefined)
-        return 0; switch (component) {
-        case 0: return item.x;
-        case 1: return item.y;
-        default: return 0;
-    } }, pointCount, color.r, color.g, color.b, color.a);
+export function drawRectangleRoundedLinesEx(rec, roundness, segments, thick, color) {
+    nativeDrawRectangleRoundedLinesEx(rec.x, rec.y, rec.width, rec.height, roundness, segments, thick, color.r, color.g, color.b, color.a);
 }
 export function drawPoly(center, sides, radius, rotation, color) {
     nativeDrawPoly(center.x, center.y, sides, radius, rotation, color.r, color.g, color.b, color.a);
@@ -953,8 +929,59 @@ export function drawPoly(center, sides, radius, rotation, color) {
 export function drawPolyLines(center, sides, radius, rotation, color) {
     nativeDrawPolyLines(center.x, center.y, sides, radius, rotation, color.r, color.g, color.b, color.a);
 }
-export function drawPolyLinesEx(center, sides, radius, rotation, lineThick, color) {
-    nativeDrawPolyLinesEx(center.x, center.y, sides, radius, rotation, lineThick, color.r, color.g, color.b, color.a);
+export function drawPolyLinesEx(center, sides, radius, rotation, thick, color) {
+    nativeDrawPolyLinesEx(center.x, center.y, sides, radius, rotation, thick, color.r, color.g, color.b, color.a);
+}
+export function drawCircle(centerX, centerY, radius, color) {
+    nativeDrawCircle(centerX, centerY, radius, color.r, color.g, color.b, color.a);
+}
+export function drawCircleV(center, radius, color) {
+    nativeDrawCircleV(center.x, center.y, radius, color.r, color.g, color.b, color.a);
+}
+export function drawCircleGradient(center, radius, inner, outer) {
+    nativeDrawCircleGradient(center.x, center.y, radius, inner.r, inner.g, inner.b, inner.a, outer.r, outer.g, outer.b, outer.a);
+}
+export function drawCircleSector(center, radius, startAngle, endAngle, segments, color) {
+    nativeDrawCircleSector(center.x, center.y, radius, startAngle, endAngle, segments, color.r, color.g, color.b, color.a);
+}
+export function drawCircleSectorLines(center, radius, startAngle, endAngle, segments, color) {
+    nativeDrawCircleSectorLines(center.x, center.y, radius, startAngle, endAngle, segments, color.r, color.g, color.b, color.a);
+}
+export function drawCircleSectorLinesEx(center, radius, startAngle, endAngle, segments, thick, color) {
+    nativeDrawCircleSectorLinesEx(center.x, center.y, radius, startAngle, endAngle, segments, thick, color.r, color.g, color.b, color.a);
+}
+export function drawCircleLines(centerX, centerY, radius, color) {
+    nativeDrawCircleLines(centerX, centerY, radius, color.r, color.g, color.b, color.a);
+}
+export function drawCircleLinesV(center, radius, color) {
+    nativeDrawCircleLinesV(center.x, center.y, radius, color.r, color.g, color.b, color.a);
+}
+export function drawCircleLinesEx(center, radius, thick, color) {
+    nativeDrawCircleLinesEx(center.x, center.y, radius, thick, color.r, color.g, color.b, color.a);
+}
+export function drawEllipse(centerX, centerY, radiusH, radiusV, color) {
+    nativeDrawEllipse(centerX, centerY, radiusH, radiusV, color.r, color.g, color.b, color.a);
+}
+export function drawEllipseV(center, radiusH, radiusV, color) {
+    nativeDrawEllipseV(center.x, center.y, radiusH, radiusV, color.r, color.g, color.b, color.a);
+}
+export function drawEllipseLines(centerX, centerY, radiusH, radiusV, color) {
+    nativeDrawEllipseLines(centerX, centerY, radiusH, radiusV, color.r, color.g, color.b, color.a);
+}
+export function drawEllipseLinesV(center, radiusH, radiusV, color) {
+    nativeDrawEllipseLinesV(center.x, center.y, radiusH, radiusV, color.r, color.g, color.b, color.a);
+}
+export function drawEllipseLinesEx(center, radiusH, radiusV, thick, color) {
+    nativeDrawEllipseLinesEx(center.x, center.y, radiusH, radiusV, thick, color.r, color.g, color.b, color.a);
+}
+export function drawRing(center, innerRadius, outerRadius, startAngle, endAngle, segments, color) {
+    nativeDrawRing(center.x, center.y, innerRadius, outerRadius, startAngle, endAngle, segments, color.r, color.g, color.b, color.a);
+}
+export function drawRingLines(center, innerRadius, outerRadius, startAngle, endAngle, segments, color) {
+    nativeDrawRingLines(center.x, center.y, innerRadius, outerRadius, startAngle, endAngle, segments, color.r, color.g, color.b, color.a);
+}
+export function drawRingLinesEx(center, innerRadius, outerRadius, startAngle, endAngle, segments, thick, color) {
+    nativeDrawRingLinesEx(center.x, center.y, innerRadius, outerRadius, startAngle, endAngle, segments, thick, color.r, color.g, color.b, color.a);
 }
 export function drawSplineLinear(points, pointCount, thick, color) {
     nativeDrawSplineLinear((index, component) => { const item = points[index]; if (item === undefined)
@@ -1035,9 +1062,9 @@ export function getSplinePointCatmullRom(p1, p2, p3, p4, t) {
     });
     return result;
 }
-export function getSplinePointBezierQuad(p1, c2, p3, t) {
+export function getSplinePointBezierQuadratic(p1, c2, p3, t) {
     let result = { x: 0, y: 0 };
-    nativeGetSplinePointBezierQuad(p1.x, p1.y, c2.x, c2.y, p3.x, p3.y, t, (value0, value1) => {
+    nativeGetSplinePointBezierQuadratic(p1.x, p1.y, c2.x, c2.y, p3.x, p3.y, t, (value0, value1) => {
         result.x = value0;
         result.y = value1;
     });
@@ -1276,35 +1303,19 @@ export function imageDrawLineV(dst, start, end, color) {
 export function imageDrawLineEx(dst, start, end, thick, color) {
     nativeImageDrawLineEx(dst.handle, start.x, start.y, end.x, end.y, thick, color.r, color.g, color.b, color.a);
 }
-export function imageDrawCircle(dst, centerX, centerY, radius, color) {
-    nativeImageDrawCircle(dst.handle, centerX, centerY, radius, color.r, color.g, color.b, color.a);
-}
-export function imageDrawCircleV(dst, center, radius, color) {
-    nativeImageDrawCircleV(dst.handle, center.x, center.y, radius, color.r, color.g, color.b, color.a);
-}
-export function imageDrawCircleLines(dst, centerX, centerY, radius, color) {
-    nativeImageDrawCircleLines(dst.handle, centerX, centerY, radius, color.r, color.g, color.b, color.a);
-}
-export function imageDrawCircleLinesV(dst, center, radius, color) {
-    nativeImageDrawCircleLinesV(dst.handle, center.x, center.y, radius, color.r, color.g, color.b, color.a);
-}
-export function imageDrawRectangle(dst, posX, posY, width, height, color) {
-    nativeImageDrawRectangle(dst.handle, posX, posY, width, height, color.r, color.g, color.b, color.a);
-}
-export function imageDrawRectangleV(dst, position, size, color) {
-    nativeImageDrawRectangleV(dst.handle, position.x, position.y, size.x, size.y, color.r, color.g, color.b, color.a);
-}
-export function imageDrawRectangleRec(dst, rec, color) {
-    nativeImageDrawRectangleRec(dst.handle, rec.x, rec.y, rec.width, rec.height, color.r, color.g, color.b, color.a);
-}
-export function imageDrawRectangleLines(dst, rec, thick, color) {
-    nativeImageDrawRectangleLines(dst.handle, rec.x, rec.y, rec.width, rec.height, thick, color.r, color.g, color.b, color.a);
+export function imageDrawLineStrip(dst, points, pointCount, color) {
+    nativeImageDrawLineStrip(dst.handle, (index, component) => { const item = points[index]; if (item === undefined)
+        return 0; switch (component) {
+        case 0: return item.x;
+        case 1: return item.y;
+        default: return 0;
+    } }, pointCount, color.r, color.g, color.b, color.a);
 }
 export function imageDrawTriangle(dst, v1, v2, v3, color) {
     nativeImageDrawTriangle(dst.handle, v1.x, v1.y, v2.x, v2.y, v3.x, v3.y, color.r, color.g, color.b, color.a);
 }
-export function imageDrawTriangleEx(dst, v1, v2, v3, c1, c2, c3) {
-    nativeImageDrawTriangleEx(dst.handle, v1.x, v1.y, v2.x, v2.y, v3.x, v3.y, c1.r, c1.g, c1.b, c1.a, c2.r, c2.g, c2.b, c2.a, c3.r, c3.g, c3.b, c3.a);
+export function imageDrawTriangleGradient(dst, v1, v2, v3, c1, c2, c3) {
+    nativeImageDrawTriangleGradient(dst.handle, v1.x, v1.y, v2.x, v2.y, v3.x, v3.y, c1.r, c1.g, c1.b, c1.a, c2.r, c2.g, c2.b, c2.a, c3.r, c3.g, c3.b, c3.a);
 }
 export function imageDrawTriangleLines(dst, v1, v2, v3, color) {
     nativeImageDrawTriangleLines(dst.handle, v1.x, v1.y, v2.x, v2.y, v3.x, v3.y, color.r, color.g, color.b, color.a);
@@ -1325,14 +1336,62 @@ export function imageDrawTriangleStrip(dst, points, pointCount, color) {
         default: return 0;
     } }, pointCount, color.r, color.g, color.b, color.a);
 }
-export function imageDraw(dst, src, srcRec, dstRec, tint) {
-    nativeImageDraw(dst.handle, src.handle, srcRec.x, srcRec.y, srcRec.width, srcRec.height, dstRec.x, dstRec.y, dstRec.width, dstRec.height, tint.r, tint.g, tint.b, tint.a);
+export function imageDrawRectangle(dst, posX, posY, width, height, color) {
+    nativeImageDrawRectangle(dst.handle, posX, posY, width, height, color.r, color.g, color.b, color.a);
+}
+export function imageDrawRectangleV(dst, position, size, color) {
+    nativeImageDrawRectangleV(dst.handle, position.x, position.y, size.x, size.y, color.r, color.g, color.b, color.a);
+}
+export function imageDrawRectangleRec(dst, rec, color) {
+    nativeImageDrawRectangleRec(dst.handle, rec.x, rec.y, rec.width, rec.height, color.r, color.g, color.b, color.a);
+}
+export function imageDrawRectanglePro(dst, rec, origin, rotation, color) {
+    nativeImageDrawRectanglePro(dst.handle, rec.x, rec.y, rec.width, rec.height, origin.x, origin.y, rotation, color.r, color.g, color.b, color.a);
+}
+export function imageDrawRectangleLines(dst, posX, posY, width, height, color) {
+    nativeImageDrawRectangleLines(dst.handle, posX, posY, width, height, color.r, color.g, color.b, color.a);
+}
+export function imageDrawRectangleLinesEx(dst, rec, thick, color) {
+    nativeImageDrawRectangleLinesEx(dst.handle, rec.x, rec.y, rec.width, rec.height, thick, color.r, color.g, color.b, color.a);
+}
+export function imageDrawRectangleGradientEx(dst, rec, col1, col2, col3, col4) {
+    nativeImageDrawRectangleGradientEx(dst.handle, rec.x, rec.y, rec.width, rec.height, col1.r, col1.g, col1.b, col1.a, col2.r, col2.g, col2.b, col2.a, col3.r, col3.g, col3.b, col3.a, col4.r, col4.g, col4.b, col4.a);
+}
+export function imageDrawCircle(dst, centerX, centerY, radius, color) {
+    nativeImageDrawCircle(dst.handle, centerX, centerY, radius, color.r, color.g, color.b, color.a);
+}
+export function imageDrawCircleV(dst, center, radius, color) {
+    nativeImageDrawCircleV(dst.handle, center.x, center.y, radius, color.r, color.g, color.b, color.a);
+}
+export function imageDrawCircleLines(dst, centerX, centerY, radius, color) {
+    nativeImageDrawCircleLines(dst.handle, centerX, centerY, radius, color.r, color.g, color.b, color.a);
+}
+export function imageDrawCircleLinesV(dst, center, radius, color) {
+    nativeImageDrawCircleLinesV(dst.handle, center.x, center.y, radius, color.r, color.g, color.b, color.a);
+}
+export function imageDrawCircleGradient(dst, center, radius, inner, outer) {
+    nativeImageDrawCircleGradient(dst.handle, center.x, center.y, radius, inner.r, inner.g, inner.b, inner.a, outer.r, outer.g, outer.b, outer.a);
+}
+export function imageDrawImage(dst, src, posX, posY, tint) {
+    nativeImageDrawImage(dst.handle, src.handle, posX, posY, tint.r, tint.g, tint.b, tint.a);
+}
+export function imageDrawImageEx(dst, src, position, rotation, scale, tint) {
+    nativeImageDrawImageEx(dst.handle, src.handle, position.x, position.y, rotation, scale, tint.r, tint.g, tint.b, tint.a);
+}
+export function imageDrawImageRec(dst, src, srcRec, position, tint) {
+    nativeImageDrawImageRec(dst.handle, src.handle, srcRec.x, srcRec.y, srcRec.width, srcRec.height, position.x, position.y, tint.r, tint.g, tint.b, tint.a);
+}
+export function imageDrawImagePro(dst, src, srcRec, dstRec, origin, rotation, tint) {
+    nativeImageDrawImagePro(dst.handle, src.handle, srcRec.x, srcRec.y, srcRec.width, srcRec.height, dstRec.x, dstRec.y, dstRec.width, dstRec.height, origin.x, origin.y, rotation, tint.r, tint.g, tint.b, tint.a);
 }
 export function imageDrawText(dst, text, posX, posY, fontSize, color) {
     nativeImageDrawText(dst.handle, text, true, posX, posY, fontSize, color.r, color.g, color.b, color.a);
 }
 export function imageDrawTextEx(dst, font, text, position, fontSize, spacing, tint) {
     nativeImageDrawTextEx(dst.handle, font.handle, text, true, position.x, position.y, fontSize, spacing, tint.r, tint.g, tint.b, tint.a);
+}
+export function imageDrawTextPro(dst, font, text, position, origin, rotation, fontSize, spacing, tint) {
+    nativeImageDrawTextPro(dst.handle, font.handle, text, true, position.x, position.y, origin.x, origin.y, rotation, fontSize, spacing, tint.r, tint.g, tint.b, tint.a);
 }
 export function loadTexture(fileName) {
     return { handle: nativeLoadTexture(fileName, true), kind: "Texture" };
@@ -1345,6 +1404,9 @@ export function loadTextureCubemap(image, layout) {
 }
 export function loadRenderTexture(width, height) {
     return { handle: nativeLoadRenderTexture(width, height), kind: "RenderTexture" };
+}
+export function loadRenderTextureEx(width, height, format) {
+    return { handle: nativeLoadRenderTextureEx(width, height, format), kind: "RenderTexture" };
 }
 export function isTextureValid(texture) {
     return nativeIsTextureValid(texture.handle);
@@ -1382,14 +1444,14 @@ export function drawTextureV(texture, position, tint) {
 export function drawTextureEx(texture, position, rotation, scale, tint) {
     nativeDrawTextureEx(texture.handle, position.x, position.y, rotation, scale, tint.r, tint.g, tint.b, tint.a);
 }
-export function drawTextureRec(texture, source, position, tint) {
-    nativeDrawTextureRec(texture.handle, source.x, source.y, source.width, source.height, position.x, position.y, tint.r, tint.g, tint.b, tint.a);
+export function drawTextureRec(texture, rec, position, tint) {
+    nativeDrawTextureRec(texture.handle, rec.x, rec.y, rec.width, rec.height, position.x, position.y, tint.r, tint.g, tint.b, tint.a);
 }
-export function drawTexturePro(texture, source, dest, origin, rotation, tint) {
-    nativeDrawTexturePro(texture.handle, source.x, source.y, source.width, source.height, dest.x, dest.y, dest.width, dest.height, origin.x, origin.y, rotation, tint.r, tint.g, tint.b, tint.a);
+export function drawTexturePro(texture, srcrec, dstrec, origin, rotation, tint) {
+    nativeDrawTexturePro(texture.handle, srcrec.x, srcrec.y, srcrec.width, srcrec.height, dstrec.x, dstrec.y, dstrec.width, dstrec.height, origin.x, origin.y, rotation, tint.r, tint.g, tint.b, tint.a);
 }
-export function drawTextureNPatch(texture, nPatchInfo, dest, origin, rotation, tint) {
-    nativeDrawTextureNPatch(texture.handle, nPatchInfo.source.x, nPatchInfo.source.y, nPatchInfo.source.width, nPatchInfo.source.height, nPatchInfo.left, nPatchInfo.top, nPatchInfo.right, nPatchInfo.bottom, nPatchInfo.layout, dest.x, dest.y, dest.width, dest.height, origin.x, origin.y, rotation, tint.r, tint.g, tint.b, tint.a);
+export function drawTextureNPatch(texture, nPatchInfo, dstrec, origin, rotation, tint) {
+    nativeDrawTextureNPatch(texture.handle, nPatchInfo.source.x, nPatchInfo.source.y, nPatchInfo.source.width, nPatchInfo.source.height, nPatchInfo.left, nPatchInfo.top, nPatchInfo.right, nPatchInfo.bottom, nPatchInfo.layout, dstrec.x, dstrec.y, dstrec.width, dstrec.height, origin.x, origin.y, rotation, tint.r, tint.g, tint.b, tint.a);
 }
 export function colorIsEqual(col1, col2) {
     return nativeColorIsEqual(col1.r, col1.g, col1.b, col1.a, col2.r, col2.g, col2.b, col2.a);
@@ -1745,23 +1807,23 @@ export function drawSphereEx(centerPos, radius, rings, slices, color) {
 export function drawSphereWires(centerPos, radius, rings, slices, color) {
     nativeDrawSphereWires(centerPos.x, centerPos.y, centerPos.z, radius, rings, slices, color.r, color.g, color.b, color.a);
 }
-export function drawCylinder(position, radiusTop, radiusBottom, height, slices, color) {
-    nativeDrawCylinder(position.x, position.y, position.z, radiusTop, radiusBottom, height, slices, color.r, color.g, color.b, color.a);
+export function drawCylinder(position, radiusTop, radiusBottom, height, sides, color) {
+    nativeDrawCylinder(position.x, position.y, position.z, radiusTop, radiusBottom, height, sides, color.r, color.g, color.b, color.a);
 }
 export function drawCylinderEx(startPos, endPos, startRadius, endRadius, sides, color) {
     nativeDrawCylinderEx(startPos.x, startPos.y, startPos.z, endPos.x, endPos.y, endPos.z, startRadius, endRadius, sides, color.r, color.g, color.b, color.a);
 }
-export function drawCylinderWires(position, radiusTop, radiusBottom, height, slices, color) {
-    nativeDrawCylinderWires(position.x, position.y, position.z, radiusTop, radiusBottom, height, slices, color.r, color.g, color.b, color.a);
+export function drawCylinderWires(position, radiusTop, radiusBottom, height, sides, color) {
+    nativeDrawCylinderWires(position.x, position.y, position.z, radiusTop, radiusBottom, height, sides, color.r, color.g, color.b, color.a);
 }
 export function drawCylinderWiresEx(startPos, endPos, startRadius, endRadius, sides, color) {
     nativeDrawCylinderWiresEx(startPos.x, startPos.y, startPos.z, endPos.x, endPos.y, endPos.z, startRadius, endRadius, sides, color.r, color.g, color.b, color.a);
 }
-export function drawCapsule(startPos, endPos, radius, slices, rings, color) {
-    nativeDrawCapsule(startPos.x, startPos.y, startPos.z, endPos.x, endPos.y, endPos.z, radius, slices, rings, color.r, color.g, color.b, color.a);
+export function drawCapsule(startPos, endPos, radius, rings, slices, color) {
+    nativeDrawCapsule(startPos.x, startPos.y, startPos.z, endPos.x, endPos.y, endPos.z, radius, rings, slices, color.r, color.g, color.b, color.a);
 }
-export function drawCapsuleWires(startPos, endPos, radius, slices, rings, color) {
-    nativeDrawCapsuleWires(startPos.x, startPos.y, startPos.z, endPos.x, endPos.y, endPos.z, radius, slices, rings, color.r, color.g, color.b, color.a);
+export function drawCapsuleWires(startPos, endPos, radius, rings, slices, color) {
+    nativeDrawCapsuleWires(startPos.x, startPos.y, startPos.z, endPos.x, endPos.y, endPos.z, radius, rings, slices, color.r, color.g, color.b, color.a);
 }
 export function drawPlane(centerPos, size, color) {
     nativeDrawPlane(centerPos.x, centerPos.y, centerPos.z, size.x, size.y, color.r, color.g, color.b, color.a);
@@ -1814,11 +1876,11 @@ export function drawBoundingBox(box, color) {
 export function drawBillboard(camera, texture, position, scale, tint) {
     nativeDrawBillboard(camera.position.x, camera.position.y, camera.position.z, camera.target.x, camera.target.y, camera.target.z, camera.up.x, camera.up.y, camera.up.z, camera.fovy, camera.projection, texture.handle, position.x, position.y, position.z, scale, tint.r, tint.g, tint.b, tint.a);
 }
-export function drawBillboardRec(camera, texture, source, position, size, tint) {
-    nativeDrawBillboardRec(camera.position.x, camera.position.y, camera.position.z, camera.target.x, camera.target.y, camera.target.z, camera.up.x, camera.up.y, camera.up.z, camera.fovy, camera.projection, texture.handle, source.x, source.y, source.width, source.height, position.x, position.y, position.z, size.x, size.y, tint.r, tint.g, tint.b, tint.a);
+export function drawBillboardRec(camera, texture, rec, position, size, tint) {
+    nativeDrawBillboardRec(camera.position.x, camera.position.y, camera.position.z, camera.target.x, camera.target.y, camera.target.z, camera.up.x, camera.up.y, camera.up.z, camera.fovy, camera.projection, texture.handle, rec.x, rec.y, rec.width, rec.height, position.x, position.y, position.z, size.x, size.y, tint.r, tint.g, tint.b, tint.a);
 }
-export function drawBillboardPro(camera, texture, source, position, up, size, origin, rotation, tint) {
-    nativeDrawBillboardPro(camera.position.x, camera.position.y, camera.position.z, camera.target.x, camera.target.y, camera.target.z, camera.up.x, camera.up.y, camera.up.z, camera.fovy, camera.projection, texture.handle, source.x, source.y, source.width, source.height, position.x, position.y, position.z, up.x, up.y, up.z, size.x, size.y, origin.x, origin.y, rotation, tint.r, tint.g, tint.b, tint.a);
+export function drawBillboardPro(camera, texture, rec, position, up, size, origin, rotation, tint) {
+    nativeDrawBillboardPro(camera.position.x, camera.position.y, camera.position.z, camera.target.x, camera.target.y, camera.target.z, camera.up.x, camera.up.y, camera.up.z, camera.fovy, camera.projection, texture.handle, rec.x, rec.y, rec.width, rec.height, position.x, position.y, position.z, up.x, up.y, up.z, size.x, size.y, origin.x, origin.y, rotation, tint.r, tint.g, tint.b, tint.a);
 }
 export function uploadMesh(mesh, dynamic) {
     nativeUploadMesh(mesh.handle, dynamic);
@@ -2050,8 +2112,8 @@ export function loadSoundAlias(source) {
 export function isSoundValid(sound) {
     return nativeIsSoundValid(sound.handle);
 }
-export function updateSound(sound, data, sampleCount) {
-    nativeUpdateSound(sound.handle, data, sampleCount);
+export function updateSound(sound, data, frameCount) {
+    nativeUpdateSound(sound.handle, data, frameCount);
 }
 export function unloadWave(wave) {
     nativeUnloadWave(wave.handle);

@@ -80,6 +80,7 @@ try {
     "scripts/build-native.mjs",
     "scripts/cli.mjs",
     "scripts/package-entry.mjs",
+    "scripts/scriptc-command.mjs",
     "src/raylib.ts",
   ]);
   const productionDirectories = [
@@ -148,7 +149,7 @@ if (pixel.r !== 1 || pixel.a !== 255) throw new Error("pixel adapter failed");
 console.log(` + "`package-ok ${blackValue(background)} ${restored.length}`" + `);
 `);
 
-  run("npm", ["install", "--ignore-scripts"]);
+  run("npm", ["install"]);
 
   const scaffoldDir = join(fixtureDir, "created-game");
   run("npx", ["--no-install", "scriptc-raylib", "create", "created-game", "--no-install"]);

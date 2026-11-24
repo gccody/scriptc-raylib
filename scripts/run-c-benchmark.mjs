@@ -31,31 +31,31 @@ function hostConfiguration() {
   if (platform() === "darwin" && (arch() === "arm64" || arch() === "x64")) {
     return {
       target: "macos-universal",
-      vendorRoot: "raylib-6.0_macos",
+      vendorRoot: "raylib-6.2_macos",
       linkLibrary: "libraylib.dylib",
-      runtimeLibrary: "libraylib.600.dylib",
+      runtimeLibrary: "libraylib.620.dylib",
     };
   }
   if (platform() === "linux" && arch() === "x64") {
     return {
       target: "linux-x64",
-      vendorRoot: "raylib-6.0_linux_amd64",
+      vendorRoot: "raylib-6.2_linux_amd64",
       linkLibrary: "libraylib.so",
-      runtimeLibrary: "libraylib.so.600",
+      runtimeLibrary: "libraylib.so.620",
     };
   }
   if (platform() === "linux" && arch() === "arm64") {
     return {
       target: "linux-arm64",
-      vendorRoot: "raylib-6.0_linux_arm64",
+      vendorRoot: "raylib-6.2_linux_arm64",
       linkLibrary: "libraylib.so",
-      runtimeLibrary: "libraylib.so.600",
+      runtimeLibrary: "libraylib.so.620",
     };
   }
   if (platform() === "win32" && arch() === "x64") {
     return {
       target: "windows-x64",
-      vendorRoot: "raylib-6.0_win64_mingw-w64",
+      vendorRoot: "raylib-6.2_win64_mingw-w64",
       linkLibrary: "libraylibdll.a",
       runtimeLibrary: "raylib.dll",
     };
@@ -70,7 +70,7 @@ const linkLibrary = join(vendorRoot, "lib", configuration.linkLibrary);
 const runtimeLibrary = join(vendorRoot, "lib", configuration.runtimeLibrary);
 
 if (!existsSync(header) || !existsSync(linkLibrary) || !existsSync(runtimeLibrary)) {
-  console.log("Preparing the pinned raylib 6.0 dependency through the standard package build...");
+  console.log("Preparing the pinned raylib 6.2 dependency through the standard package build...");
   run(process.execPath, [
     join(projectDir, "scripts", "build-native.mjs"),
     "--entry",
@@ -110,8 +110,8 @@ copyFileSync(runtimeLibrary, join(buildDir, basename(runtimeLibrary)));
 if (platform() === "darwin") {
   run("install_name_tool", [
     "-change",
-    "@rpath/libraylib.600.dylib",
-    "@executable_path/libraylib.600.dylib",
+    "@rpath/libraylib.620.dylib",
+    "@executable_path/libraylib.620.dylib",
     executable,
   ]);
 } else if (platform() === "linux" && commandWorks("patchelf")) {
