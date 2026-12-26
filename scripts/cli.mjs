@@ -158,6 +158,7 @@ if (command === "coverage") {
     stagingDir: join(callerDir, "build", ".scriptc-raylib-coverage"),
   });
   run(scriptc.executable, [
+    ...scriptc.args,
     "coverage",
     compileEntry,
     "--ffi",

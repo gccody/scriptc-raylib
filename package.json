@@ -71,7 +71,7 @@
     "prepack": "npm run generate && npm run typecheck && npm run build:package"
   },
   "dependencies": {
-    "scriptc": "0.4.16",
+    "scriptc": "0.6.0",
     "typescript": "5.9.3"
   },
   "devDependencies": {

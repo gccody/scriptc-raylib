@@ -223,8 +223,8 @@ scriptc targets `x86_64-windows-gnu`. The build uses Zig's compiler/archiver, li
 Cross-compilation from macOS/Linux to Windows or Linux uses Zig. scriptc only bundles the runtime pack for the host it runs on, so a cross target also needs that target's pack at the same version as scriptc; the build stops with the exact command when it is missing, for example:
 
 ```bash
-npm install --save-dev @scriptc/runtime-win32-x64-msvc@0.4.16   # windows-x64
-npm install --save-dev @scriptc/runtime-linux-arm64-gnu@0.4.16  # linux-arm64
+npm install --save-dev @scriptc/runtime-win32-x64-msvc@0.6.0   # windows-x64
+npm install --save-dev @scriptc/runtime-linux-arm64-gnu@0.6.0  # linux-arm64
 ```
 
 Extracting the Windows raylib archive on a Linux host requires `unzip`. macOS output requires Apple's SDK and therefore builds on macOS.

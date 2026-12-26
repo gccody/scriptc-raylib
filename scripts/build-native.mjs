@@ -356,6 +356,7 @@ const compileEntry = packageWorkspace
       stagingDir: join(targetBuildDir, ".scriptc-raylib-source"),
     });
 const scriptcArguments = [
+  ...scriptc.args,
   "build",
   compileEntry,
   "--ffi",
